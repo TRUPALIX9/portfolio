@@ -1332,24 +1332,26 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .rd-about__tick { fill: none; stroke: #d62828; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .rd-about .rd-go { color: #d62828; font-family: var(--rd-h); font-size: 1.35rem; }
 
-/* DOC-02 redesign: a little CRT television */
-.rd-tv { position: relative; padding: 22px 6px 14px; }
-.rd-tv__ant { position: absolute; top: 0; left: 50%; width: 2px; height: 30px; background: #6b7389; transform-origin: bottom center; }
-.rd-tv__ant--l { transform: translateX(-50%) rotate(-28deg); }
-.rd-tv__ant--r { transform: translateX(-50%) rotate(24deg); }
-.rd-tv__ant::after { content: ''; position: absolute; top: -4px; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ffb547; }
-.rd-tv__body { position: relative; display: flex; gap: 10px; padding: 10px; border-radius: 16px; background: linear-gradient(160deg, #3a2a1c, #23180f); box-shadow: inset 0 0 0 2px #5a4330, 0 10px 18px -10px rgb(0 0 0 / 0.7); }
-.rd-tv__screen { position: relative; flex: 1; overflow: hidden; display: grid; place-items: center; align-content: center; gap: 2px; height: 128px; border-radius: 18px / 24px; background: radial-gradient(120% 90% at 50% 40%, #2a2f52 0%, #0f1220 70%); box-shadow: inset 0 0 22px rgb(0 0 0 / 0.8); text-align: center; }
-.rd-tv__screen b { font-family: var(--bx-marquee, 'Bebas Neue'), Impact, sans-serif; font-size: 2.4rem; letter-spacing: 0.08em; line-height: 1; color: #ffb547; text-shadow: 0 0 18px rgb(255 181 71 / 0.45); }
-.rd-tv__screen small { font-family: var(--sp-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9aa0b4; }
-.rd-tv__panel { width: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px; }
-.rd-tv__panel i { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9c8a8, #7a6448); box-shadow: 0 1px 2px rgb(0 0 0 / 0.5); transition: transform 400ms; }
-.rd-tv__panel span { width: 20px; height: 2px; background: #5a4330; border-radius: 1px; }
-.rd-binge:hover .rd-tv__panel i:first-child { transform: rotate(120deg); }
-.rd-tv__leg { position: absolute; bottom: 2px; width: 4px; height: 14px; background: #3a2a1c; border-radius: 2px; }
-.rd-tv__leg--l { left: 22%; transform: rotate(14deg); }
-.rd-tv__leg--r { right: 22%; transform: rotate(-14deg); }
-@media (prefers-reduced-motion: reduce) { .rd-binge:hover .rd-tv__panel i:first-child { transform: none; } }
+/* DOC-02 redesign: a streaming app's "continue watching" row */
+.rd-binge { background: radial-gradient(120% 70% at 100% 0%, #3a1430 0%, transparent 60%), radial-gradient(90% 60% at 0% 100%, #102a4a 0%, transparent 60%), #0b0d13; border-radius: 18px; box-shadow: 0 22px 40px -24px rgb(0 0 0 / 0.6); }
+.rd-stream { display: grid; gap: 10px; }
+.rd-stream__top { display: flex; align-items: baseline; justify-content: space-between; }
+.rd-stream__top b { font-family: var(--bx-marquee, 'Bebas Neue'), Impact, sans-serif; font-size: 1.9rem; letter-spacing: 0.06em; line-height: 1; color: #ff3d6e; text-shadow: 0 0 22px rgb(255 61 110 / 0.45); }
+.rd-stream__top span { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sp-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c9cbd6; }
+.rd-stream__top i { width: 7px; height: 7px; border-radius: 50%; background: #ff3d6e; box-shadow: 0 0 8px #ff3d6e; animation: sp-blink 1.6s ease-in-out infinite; }
+.rd-stream__row { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 8px; align-items: end; }
+.rd-stream__row figure { position: relative; margin: 0; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: #1a1f2c; box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.8); transition: transform 300ms cubic-bezier(.3, 1.5, .5, 1); }
+.rd-stream__row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rd-stream__row figure.is-lead { outline: 2px solid #fff; outline-offset: 2px; }
+.rd-binge:hover .rd-stream__row figure:nth-child(2) { transform: translateY(-4px) rotate(-2deg); }
+.rd-binge:hover .rd-stream__row figure:nth-child(3) { transform: translateY(-6px); }
+.rd-binge:hover .rd-stream__row figure:nth-child(4) { transform: translateY(-4px) rotate(2deg); }
+.rd-stream__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 255 255 / 0.25); }
+.rd-stream__bar i { position: absolute; inset: 0 auto 0 0; background: #ff3d6e; }
+.rd-stream__blank { display: grid; place-items: center; text-align: center; padding: 8px; font-family: var(--bx-marquee, 'Bebas Neue'), Impact, sans-serif; color: #ffb547; }
+.rd-stream__now { margin: 0; flex: none !important; display: flex; align-items: center; gap: 8px; font-size: 0.9rem !important; font-weight: 600; color: #f2f1ee !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-stream__now span { flex: none; padding: 1px 7px; border-radius: 4px; background: #ff3d6e; color: #fff; font-family: var(--sp-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .rd-binge:hover .rd-stream__row figure { transform: none; } .rd-stream__top i { animation: none; } }
 
 /* DOC-04: Lines, a page from the poetry notebook */
 .rd-lines { border-radius: 6px; border: 1px solid #e3d9f2; color: #2b1f3f; background: linear-gradient(180deg, #fbf7ff, #f3ecfd); box-shadow: 0 18px 36px -26px rgb(70 40 120 / 0.45); }

@@ -9,6 +9,35 @@ import { getAboutData } from '@/utils/about-store';
 import { getPublishedLines } from '@/utils/lines';
 import { LANGS } from '@/data/shayari';
 import { subdomainUrl } from '@/data/site';
+import { bingeDb, resolveArtwork, TITLES, type BingeTitle } from '@/utils/binge';
+
+/** A peek at the watch log for the home card: posters of what's on now, plus totals. */
+async function bingePeek() {
+    try {
+        const db = await bingeDb();
+        const docs = await db.collection(TITLES)
+            .find({ status: 'watching' }, { projection: { title: 1, image: 1, status: 1, kind: 1, year: 1, seasons: 1, updatedAt: 1 } })
+            .sort({ updatedAt: -1 }).limit(6).toArray() as unknown as BingeTitle[];
+        const withArt = await Promise.all(docs.map(async (t) => {
+            if (t.image) return t;
+            const art = await Promise.race([resolveArtwork(t.kind, t.title, t.year), new Promise<null>((r) => setTimeout(() => r(null), 2500))]).catch(() => null);
+            return { ...t, image: art?.poster ?? null };
+        }));
+        const [series, films] = await Promise.all([
+            db.collection(TITLES).countDocuments({ kind: 'series', status: { $ne: 'watchlist' } }),
+            db.collection(TITLES).countDocuments({ kind: 'film', status: { $ne: 'watchlist' } }),
+        ]);
+        return { posters: withArt.filter((t) => t.image).slice(0, 4), series, films };
+    } catch {
+        return { posters: [] as BingeTitle[], series: 0, films: 0 };
+    }
+}
+
+function progress(t: BingeTitle) {
+    const total = t.seasons.reduce((n, s) => n + (s.episodes ?? 0), 0);
+    const seen = t.seasons.reduce((n, s) => n + (s.complete ? (s.episodes ?? 0) : s.seenEpisodes.length), 0);
+    return total ? Math.min(100, Math.round((seen / total) * 100)) : t.status === 'seen' ? 100 : 40;
+}
 import { INK } from '@/components/travel/shared';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['500', '600'], variable: '--rd-round', display: 'swap' });
@@ -25,7 +54,8 @@ const STICKERS: [string, number, number, number, number][] = [
 
 /** Related documents: each card dressed in the look of the page it opens. */
 export default async function RelatedDocs() {
-    const [{ countries }, about, book] = await Promise.all([getTravelData(), getAboutData(), getPublishedLines()]);
+    const [{ countries }, about, book, peek] = await Promise.all([getTravelData(), getAboutData(), getPublishedLines(), bingePeek()]);
+    const lead = peek.posters[0];
     const pick = (['en', 'hi', 'gu'] as const).map((id) => ({ id, sher: book[id]?.find((x) => !x.sample) ?? book[id]?.[0] })).find((p) => p.sher);
     const lineCount = Object.values(book).reduce((n, l) => n + l.length, 0);
     const done = about.adventures.filter((a) => a.status === 'done').length;
@@ -60,25 +90,23 @@ export default async function RelatedDocs() {
                 <span className="rd-go">Read my notepad →</span>
             </Link>
 
-            {/* Binge: a little CRT set on legs */}
+            {/* Binge: a streaming app's "continue watching" row */}
             <div className="rd-card rd-binge">
                 <span className="rd-no">DOC-02 · WATCH LOG</span>
-                <div className="rd-tv" aria-hidden="true">
-                    <span className="rd-tv__ant rd-tv__ant--l" /><span className="rd-tv__ant rd-tv__ant--r" />
-                    <div className="rd-tv__body">
-                        <div className="rd-tv__screen">
-                            <span className="rd-binge__scan" />
-                            <span className="rd-binge__live"><i />On air</span>
-                            <span className="rd-binge__ch">CH 02</span>
-                            <b>BINGE</b>
-                            <small>Now playing · {about.profile.marvelHero}</small>
-                            <span className="rd-binge__bar"><i /></span>
-                        </div>
-                        <div className="rd-tv__panel"><i /><i /><span /><span /><span /></div>
+                <div className="rd-stream" aria-hidden="true">
+                    <div className="rd-stream__top"><b>BINGE</b><span><i />Continue watching</span></div>
+                    <div className="rd-stream__row">
+                        {peek.posters.length ? peek.posters.map((t, i) => (
+                            <figure key={t.title} className={i === 0 ? 'is-lead' : ''}>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={t.image!} alt="" loading="lazy" />
+                                <span className="rd-stream__bar"><i style={{ width: `${progress(t)}%` }} /></span>
+                            </figure>
+                        )) : <figure className="is-lead rd-stream__blank"><b>{about.profile.marvelHero}</b></figure>}
                     </div>
-                    <span className="rd-tv__leg rd-tv__leg--l" /><span className="rd-tv__leg rd-tv__leg--r" />
+                    {lead && <p className="rd-stream__now"><span>Now</span>{lead.title}</p>}
                 </div>
-                <p>Series and films I’ve watched, season by season, plus a Marvel timeline. Suggestions welcome.</p>
+                <p>{peek.series ? `${peek.series} series and ${peek.films} films, season by season, with a Marvel timeline.` : 'Series and films I’ve watched, season by season, with a Marvel timeline.'} Suggestions welcome.</p>
                 <BingeButton />
             </div>
 
