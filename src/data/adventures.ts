@@ -26,8 +26,8 @@ export const ADVENTURE_CATEGORIES: { id: AdventureCategory; label: string }[] = 
 ];
 
 export const ADVENTURES: Adventure[] = [
-    { activity: 'Paragliding', category: 'Air', status: 'done' },
-    { activity: 'Bungee jumping', category: 'Air', status: 'done' },
+    { activity: 'Paragliding', category: 'Air', status: 'done', items: ['Manali'] },
+    { activity: 'Bungee jumping', category: 'Air', status: 'done', note: 'Multiple times', items: ['Rishikesh'] },
     { activity: 'Zipline', category: 'Air', status: 'done' },
     { activity: 'Parasailing', category: 'Air', status: 'done' },
     { activity: 'Skydiving', category: 'Air', status: 'planned' },
