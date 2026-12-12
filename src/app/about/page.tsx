@@ -151,7 +151,7 @@ export default async function AboutPage() {
                                                     <span className="ab-bucket__text">
                                                         <b>{a.activity}</b>
                                                         {a.note && <i>{a.note}</i>}
-                                                        {a.items && <small>{a.items.join(' · ')}</small>}
+                                                        {a.items && <span className="ab-bucket__items">{a.items.map((it) => <small key={it}>{it}</small>)}</span>}
                                                     </span>
                                                     <span className="sr-only">{a.status === 'done' ? '(done)' : '(still to do)'}</span>
                                                 </li>

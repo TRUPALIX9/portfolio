@@ -206,3 +206,6 @@
 .ab-screens__next .ab-played { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-items: start; }
 .ab-screens__next .ab-played { display: block; columns: 2 260px; column-gap: 32px; }
 .ab-screens__next .ab-played > li { break-inside: avoid; }
+.ab-bucket__items { flex-basis: 100%; display: flex; flex-direction: column; }
+.ab-bucket__items small { line-height: var(--pad-line); }
+.ab-bucket__items small::before { content: '– '; color: var(--pad-red); }
