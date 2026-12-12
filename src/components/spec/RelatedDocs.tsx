@@ -6,6 +6,9 @@ import { STICKER_PATHS } from '@/data/travel-stickers';
 import { totalRegions } from '@/data/travel';
 import { getTravelData } from '@/utils/travel-store';
 import { getAboutData } from '@/utils/about-store';
+import { getPublishedLines } from '@/utils/lines';
+import { LANGS } from '@/data/shayari';
+import { subdomainUrl } from '@/data/site';
 import { INK } from '@/components/travel/shared';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['500', '600'], variable: '--rd-round', display: 'swap' });
@@ -22,7 +25,9 @@ const STICKERS: [string, number, number, number, number][] = [
 
 /** Related documents: each card dressed in the look of the page it opens. */
 export default async function RelatedDocs() {
-    const [{ countries }, about] = await Promise.all([getTravelData(), getAboutData()]);
+    const [{ countries }, about, book] = await Promise.all([getTravelData(), getAboutData(), getPublishedLines()]);
+    const pick = (['en', 'hi', 'gu'] as const).map((id) => ({ id, sher: book[id]?.find((x) => !x.sample) ?? book[id]?.[0] })).find((p) => p.sher);
+    const lineCount = Object.values(book).reduce((n, l) => n + l.length, 0);
     const done = about.adventures.filter((a) => a.status === 'done').length;
     const next = about.adventures.find((a) => a.status === 'planned');
     const played = about.games.filter((g) => !g.pending).length;
@@ -97,6 +102,20 @@ export default async function RelatedDocs() {
                 <p>A sticker map of where I’ve been. Tell me where to go next.</p>
                 <span className="rd-go">Open the map →</span>
             </Link>
+
+            {/* Lines: a page torn from the poetry notebook */}
+            <a href={subdomainUrl('lines')} className="rd-card rd-lines">
+                <span className="rd-no">DOC-04 · LINES</span>
+                <div className="rd-lines__langs" aria-hidden="true">{LANGS.map((l) => <span key={l.id}>{l.title}</span>)}</div>
+                {pick?.sher && (
+                    <blockquote lang={pick.id}>
+                        {pick.sher.lines.map((line, i) => <p key={i}>{line}</p>)}
+                        {pick.sher.author && <small>~ {pick.sher.author}</small>}
+                    </blockquote>
+                )}
+                <p>{lineCount} lines I live by, in Hindi, English and Gujarati.</p>
+                <span className="rd-go">Open the notebooks →</span>
+            </a>
         </div>
     );
 }
