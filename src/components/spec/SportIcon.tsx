@@ -92,6 +92,22 @@ export default function SportIcon({ name, size = 22 }: { name: string; size?: nu
                     <circle cx="6.3" cy="7" r="0.4" />
                 </svg>
             );
+        case 'bowling':
+            return (
+                <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...line}>
+                    <circle cx="9" cy="15" r="6" />
+                    <circle cx="7.5" cy="12.5" r="0.6" /><circle cx="10" cy="12" r="0.6" /><circle cx="9" cy="14.3" r="0.6" />
+                    <path d="M18 3c-1.3 0-2 1-2 2.2 0 1 .6 1.6.6 2.6 0 1.3-1.6 2.6-1.6 5.7 0 3.3 1.3 7.5 3 7.5s3-4.2 3-7.5c0-3.1-1.6-4.4-1.6-5.7 0-1 .6-1.6.6-2.6C20 4 19.3 3 18 3Z" />
+                </svg>
+            );
+        case 'paintball':
+            return (
+                <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...line}>
+                    <path d="M3 10h12l2-2h3v4h-3l-1 1H9l-1 5H5l1-5H3z" />
+                    <circle cx="19" cy="17.5" r="2" />
+                    <path d="M15 17.5h1.5" />
+                </svg>
+            );
         default: return null;
     }
 }

@@ -1,7 +1,7 @@
 /** Sports and games Trupal plays. Only what Trupal has told us. */
 export type Sport = {
     name: string;
-    kind: 'Team' | 'Racket' | 'Indian classic' | 'Combat' | 'Track' | 'Field' | 'Screen';
+    kind: 'Team' | 'Racket' | 'Indian classic' | 'Combat' | 'Track' | 'Field' | 'Screen' | 'Fun';
     icon: string;
     /** Played on a field or court, or on a screen. */
     world: 'real' | 'virtual';
@@ -14,6 +14,8 @@ export const SPORTS: Sport[] = [
     { name: 'Badminton', kind: 'Racket', icon: 'badminton', world: 'real' },
     { name: 'Tennis', kind: 'Racket', icon: 'tennis', world: 'real' },
     { name: 'Pickleball', kind: 'Racket', icon: 'pickleball', world: 'real' },
+    { name: 'Bowling', kind: 'Fun', icon: 'bowling', world: 'real' },
+    { name: 'Paintball', kind: 'Fun', icon: 'paintball', world: 'real' },
     { name: 'Kho kho', kind: 'Indian classic', icon: 'khokho', world: 'real' },
     { name: 'Kabaddi', kind: 'Indian classic', icon: 'kabaddi', world: 'real' },
     { name: 'Wrestling', kind: 'Combat', icon: 'wrestling', world: 'real' },
