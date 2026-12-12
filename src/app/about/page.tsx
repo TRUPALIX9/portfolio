@@ -24,12 +24,6 @@ const PENDING = GAMES.filter((g) => g.pending);
 const DONE = ADVENTURES.filter((a) => a.status === 'done');
 const PLANNED = ADVENTURES.filter((a) => a.status === 'planned');
 
-const JUMPS = [
-    { id: 'adventures', label: 'Adventures' },
-    { id: 'sports', label: 'Sports' },
-    { id: 'opinions', label: 'Opinions' },
-];
-
 /** Quick facts about me, each one a doorway into the page. */
 const facts = (countries: number) => [
     { icon: <MapPin size={18} aria-hidden="true" />, label: 'Lives in', value: 'Georgia, USA' },
@@ -136,10 +130,6 @@ export default async function AboutPage() {
                         <Link href="/" className="ab-work">Looking for the work side? The full datasheet is on the home page <ArrowRight size={15} aria-hidden="true" /></Link>
                     </div>
                 </section>
-
-                <nav className="ab-jump" aria-label="On this page">
-                    {JUMPS.map((j, i) => <a key={j.id} href={`#${j.id}`}><span>{i + 1}</span>{j.label}</a>)}
-                </nav>
 
                 {/* 1 · Adventures */}
                 <section id="adventures" className="sp-section">
