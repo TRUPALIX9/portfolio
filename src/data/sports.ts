@@ -23,6 +23,10 @@ export const SPORTS: Sport[] = [
     { name: 'Hammer throw', kind: 'Field', icon: 'hammer', world: 'real' },
     { name: 'Shot put', kind: 'Field', icon: 'shotput', world: 'real' },
     { name: 'Javelin throw', kind: 'Field', icon: 'javelin', world: 'real' },
-    // The video game list is coming from Trupal; until then, one card for the lot.
-    { name: 'Video games', kind: 'Screen', icon: 'games', world: 'virtual' },
 ];
+
+/** Video games Trupal has played: mobile and PC in one list, tagged by platform. Only what Trupal has told us. */
+export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string };
+
+// Trupal is sending the list; until it's filled in, the About page shows one "Video games" line.
+export const GAMES: Game[] = [];

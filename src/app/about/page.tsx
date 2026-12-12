@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Caveat, Fredoka } from 'next/font/google';
 import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, Moon, Mountain, Plane, Trophy } from 'lucide-react';
 import { ADVENTURES, ADVENTURE_CATEGORIES } from '@/data/adventures';
-import { SPORTS } from '@/data/sports';
+import { GAMES, SPORTS } from '@/data/sports';
 import SportIcon from '@/components/spec/SportIcon';
 import { totalRegions } from '@/data/travel';
 import { getTravelData } from '@/utils/travel-store';
@@ -46,7 +46,7 @@ const facts = (countries: number) => [
     { icon: <House size={18} aria-hidden="true" />, label: 'Grew up in', value: 'Ahmedabad, India' },
     { icon: <Mountain size={18} aria-hidden="true" />, label: 'Adventures', value: `${DONE.length} done, ${PLANNED.length} next`, href: '#adventures' },
     { icon: <Plane size={18} aria-hidden="true" />, label: 'Travel', value: `${countries} countries`, href: '/travel' },
-    { icon: <Trophy size={18} aria-hidden="true" />, label: 'Plays', value: `${SPORTS.length} sports and games`, href: '#sports' },
+    { icon: <Trophy size={18} aria-hidden="true" />, label: 'Plays', value: `${SPORTS.length} sports${GAMES.length ? `, ${GAMES.length} games` : ' and games'}`, href: '#sports' },
     { icon: <Clapperboard size={18} aria-hidden="true" />, label: 'Watches', value: 'Way too many series', href: '/binge' },
     { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: 'Moon Knight' },
 ];
@@ -173,10 +173,14 @@ export default async function AboutPage() {
 
                 {/* 3 · Sports */}
                 <section id="sports" className="sp-section">
-                    <Head no={2} kicker={`${SPORTS.length} and counting`} title="Games I play" />
+                    <Head no={2} kicker={`${SPORTS.length + Math.max(GAMES.length, 1)} and counting`} title="Games I play" />
                     {/* Two worlds: on a field or court, and on a screen */}
                     {([['real', 'Real', 'on the field, the court and the track'], ['virtual', 'Virtual', 'on a screen']] as const).map(([world, label, where]) => {
-                        const list = SPORTS.filter((sp) => sp.world === world);
+                        const list = world === 'real'
+                            ? SPORTS.filter((sp) => sp.world === world)
+                            : GAMES.length
+                                ? GAMES.map((g) => ({ name: g.name, kind: g.platform as string, icon: 'games' }))
+                                : [{ name: 'Video games', kind: 'Mobile & PC', icon: 'games' }];
                         return (
                             <div key={world} className="ab-world ab-pad" data-world={world}>
                                 <h3 className="ab-world__head"><b>{label}</b><span>{where}</span><i>{list.length}</i></h3>
