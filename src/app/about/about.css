@@ -171,3 +171,7 @@
   .ab-pad { background-position: -8px 0, 0 10px, 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-check__tick { animation: none; stroke-dashoffset: 0; } }
+
+/* Notes that go somewhere get a little arrow, so they read as tappable */
+.ab-facts a::after { content: '→'; position: absolute; right: 10px; bottom: 6px; font-family: var(--ab-round-f); font-weight: 600; font-size: 0.95rem; color: var(--pad-red); transition: transform 160ms ease; }
+.ab-facts a:hover::after { transform: translateX(3px); }

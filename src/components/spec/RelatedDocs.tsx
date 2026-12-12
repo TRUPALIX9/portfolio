@@ -5,7 +5,7 @@ import BingeButton from '@/components/binge/BingeButton';
 import { STICKER_PATHS } from '@/data/travel-stickers';
 import { totalRegions } from '@/data/travel';
 import { getTravelData } from '@/utils/travel-store';
-import { INK } from '@/components/travel/lab/shared';
+import { INK } from '@/components/travel/shared';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['500', '600'], variable: '--rd-round', display: 'swap' });
 const hand = Caveat({ subsets: ['latin'], weight: ['600'], variable: '--rd-hand', display: 'swap' });

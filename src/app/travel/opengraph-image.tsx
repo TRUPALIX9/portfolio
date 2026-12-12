@@ -1,6 +1,6 @@
 import { ogCard, OG_SIZE } from '@/utils/og';
 import { totalRegions } from '@/data/travel';
-import { inkOf } from '@/components/travel/lab/shared';
+import { inkOf } from '@/components/travel/shared';
 import { getTravelData } from '@/utils/travel-store';
 
 export const revalidate = 300;

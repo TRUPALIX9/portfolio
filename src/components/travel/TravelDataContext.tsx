@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { TRAVEL_SEED, totalRegions, type TravelData } from '@/data/travel';
-import { inkOf, litOf } from './lab/shared';
+import { inkOf, litOf } from './shared';
 
 /** Live travel data (from MongoDB) for the travel pages. Without a provider it falls back to the seed in data/travel.ts. */
 const TravelDataContext = createContext<TravelData>(TRAVEL_SEED);

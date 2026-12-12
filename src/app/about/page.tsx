@@ -9,7 +9,7 @@ import SportIcon from '@/components/spec/SportIcon';
 import { totalRegions } from '@/data/travel';
 import { getTravelData } from '@/utils/travel-store';
 import { STICKER_PATHS } from '@/data/travel-stickers';
-import { INK } from '@/components/travel/lab/shared';
+import { INK } from '@/components/travel/shared';
 import './about.css';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--ab-round', display: 'swap' });
@@ -48,7 +48,7 @@ const facts = (countries: number) => [
     { icon: <Plane size={18} aria-hidden="true" />, label: 'Travel', value: `${countries} countries`, href: '/travel' },
     { icon: <Trophy size={18} aria-hidden="true" />, label: 'Plays', value: `${SPORTS.length} sports${GAMES.length ? `, ${GAMES.length} games` : ' and games'}`, href: '#sports' },
     { icon: <Clapperboard size={18} aria-hidden="true" />, label: 'Watches', value: 'Way too many series', href: '/binge' },
-    { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: 'Moon Knight' },
+    { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: 'Moon Knight', href: '/binge?mode=marvel' },
 ];
 
 function Head({ no, title, kicker }: { no: number; title: string; kicker?: string }) {

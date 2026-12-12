@@ -7,7 +7,7 @@ import { NOT_A_STATE, type Country } from '@/data/travel';
 import { useRouter } from 'next/navigation';
 import { useTravelGeo, type TravelGeo } from './geo';
 import { useTravelView } from './TravelDataContext';
-import { countryFeature, land, landFit, pretty, rand, regionsOf, shapeOf } from './lab/shared';
+import { countryFeature, land, landFit, pretty, rand, regionsOf, shapeOf } from './shared';
 import TravelSuggest from './TravelSuggest';
 import Wishlist from './Wishlist';
 import './travel.css';

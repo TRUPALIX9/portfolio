@@ -1,4 +1,4 @@
-import type { Named, TravelGeo } from '../geo';
+import type { Named, TravelGeo } from './geo';
 import { COUNTRIES, type Country } from '@/data/travel';
 
 /** Playful country colours shared by the light designs. */
@@ -26,7 +26,6 @@ export function inkOf(label: string, countries: Country[] = COUNTRIES) {
 
 export const litOf = (countries: Country[]) => new Set(countries.flatMap((c) => c.regions?.visited ?? []));
 
-export const LIT = new Set(COUNTRIES.flatMap((c) => c.regions?.visited ?? []));
 
 export function countryFeature(geo: TravelGeo, name: string) {
     return geo.countries.find((c) => c.properties.name === name);

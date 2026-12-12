@@ -5,7 +5,7 @@ import { feature } from 'topojson-client';
 import { geoArea } from 'd3-geo';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { Feature, Geometry } from 'geojson';
-import { COUNTRIES, totalRegions, type Country } from '@/data/travel';
+import { COUNTRIES, type Country } from '@/data/travel';
 import { useTravelData } from './TravelDataContext';
 
 export type Named = Feature<Geometry, { name: string; country?: string }>;
@@ -45,7 +45,7 @@ function loadBaseGeo(): Promise<BaseGeo> {
     return cache;
 }
 
-/** Loads the shapes and works out what is lit for `countries` (default: the seed list, used by the design lab). */
+/** Loads the shapes and works out what is lit for `countries` (default: the seed list). */
 export function loadTravelGeo(countries: Country[] = COUNTRIES): Promise<TravelGeo> {
     return loadBaseGeo().then((base) => withLit(base, countries));
 }
@@ -62,5 +62,3 @@ export function useTravelGeo() {
     return useMemo(() => (base ? withLit(base, countries) : null), [base, countries]);
 }
 
-/** Seed count, for the design lab. Live pages use totalRegions(countries). */
-export const TOTAL_REGIONS = totalRegions(COUNTRIES);

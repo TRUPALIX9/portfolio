@@ -14,7 +14,7 @@ export type Country = {
     regions?: { noun: string; total: number; visited: string[] };
     /** Cities visited, when Trupal has named them. */
     cities?: string[];
-    /** Sticker colour; the classic five have theirs in components/travel/lab/shared.ts. */
+    /** Sticker colour; the classic five have theirs in components/travel/shared.ts. */
     color?: string;
 };
 
