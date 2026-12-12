@@ -82,6 +82,16 @@ export default function SportIcon({ name, size = 22 }: { name: string; size?: nu
                     <circle cx="5" cy="6" r="2" />
                 </svg>
             );
+        case 'pickleball':
+            return (
+                <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...line}>
+                    <rect x="9" y="2.5" width="10" height="12" rx="4.5" transform="rotate(35 14 8.5)" />
+                    <path d="M10.2 14.2 5.5 20.5" />
+                    <circle cx="5.5" cy="6.5" r="2.5" />
+                    <circle cx="5" cy="6" r="0.4" />
+                    <circle cx="6.3" cy="7" r="0.4" />
+                </svg>
+            );
         default: return null;
     }
 }

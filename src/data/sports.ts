@@ -13,6 +13,7 @@ export const SPORTS: Sport[] = [
     { name: 'Volleyball', kind: 'Team', icon: 'volleyball', world: 'real' },
     { name: 'Badminton', kind: 'Racket', icon: 'badminton', world: 'real' },
     { name: 'Tennis', kind: 'Racket', icon: 'tennis', world: 'real' },
+    { name: 'Pickleball', kind: 'Racket', icon: 'pickleball', world: 'real' },
     { name: 'Kho kho', kind: 'Indian classic', icon: 'khokho', world: 'real' },
     { name: 'Kabaddi', kind: 'Indian classic', icon: 'kabaddi', world: 'real' },
     { name: 'Wrestling', kind: 'Combat', icon: 'wrestling', world: 'real' },
