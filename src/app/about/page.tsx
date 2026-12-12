@@ -137,29 +137,47 @@ export default async function AboutPage() {
                 {/* 3 · Sports */}
                 <section id="sports" className="sp-section">
                     <Head no={2} kicker={`${SPORTS.length + Math.max(GAMES.length, 1)} and counting`} title="Games I play" />
-                    {/* Two worlds: on a field or court, and on a screen */}
-                    {([['real', 'Real', 'on the field, the court and the track'], ['virtual', 'Virtual', 'on a screen']] as const).map(([world, label, where]) => {
-                        const list = world === 'real'
-                            ? SPORTS.filter((sp) => sp.world === world)
-                            : GAMES.length
-                                ? GAMES.map((g) => ({ name: g.name, kind: g.platform as string, icon: 'games', img: g.icon }))
-                                : [{ name: 'Video games', kind: 'Mobile & PC', icon: 'games', img: undefined as string | undefined }];
-                        return (
-                            <div key={world} className="ab-world ab-pad" data-world={world}>
-                                <h3 className="ab-world__head"><b>{label}</b><span>{where}</span><i>{list.length}</i></h3>
-                                <ul className="ab-played">
-                                    {list.map((sp) => (
-                                        <li key={sp.name}>
-                                            <Check done />
-                                            <span className="ab-played__icon">{'img' in sp && sp.img ? <Image src={sp.img} alt="" width={26} height={26} className="ab-played__app" /> : <SportIcon name={sp.icon} />}</span>
-                                            <b>{sp.name}</b>
-                                            <small>{sp.kind}</small>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        );
-                    })}
+                    {/* Real: on a field or court */}
+                    <div className="ab-world ab-pad" data-world="real">
+                        <h3 className="ab-world__head"><b>Real</b><span>on the field, the court and the track</span><i>{SPORTS.length}</i></h3>
+                        <ul className="ab-played">
+                            {SPORTS.map((sp) => (
+                                <li key={sp.name}>
+                                    <Check done />
+                                    <span className="ab-played__icon"><SportIcon name={sp.icon} /></span>
+                                    <b>{sp.name}</b>
+                                    <small>{sp.kind}</small>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Virtual: one list each for PC, mobile and console */}
+                    <div className="ab-world ab-pad" data-world="virtual">
+                        <h3 className="ab-world__head"><b>Virtual</b><span>on a screen</span><i>{GAMES.length}</i></h3>
+                        <div className="ab-screens">
+                            {(['PC', 'Mobile', 'Console'] as const).map((screen) => {
+                                const list = GAMES.filter((g) => g.platform === screen || (screen !== 'Console' && g.platform === 'Mobile & PC'));
+                                return (
+                                    <div key={screen} className="ab-screens__col">
+                                        <h4>{screen} <span>{list.length}</span></h4>
+                                        <ul className="ab-played ab-played--one">
+                                            {list.length ? list.map((g) => (
+                                                <li key={g.name}>
+                                                    <Check done />
+                                                    <span className="ab-played__icon">{g.icon ? <Image src={g.icon} alt="" width={26} height={26} className="ab-played__app" /> : <SportIcon name="games" />}</span>
+                                                    <b>{g.name}</b>
+                                                    {g.genre && <small>{g.genre}</small>}
+                                                </li>
+                                            )) : (
+                                                <li className="ab-played__empty"><Check done={false} /><b>Nothing yet</b></li>
+                                            )}
+                                        </ul>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
                 </section>
 
                 {/* 4 · Opinions */}

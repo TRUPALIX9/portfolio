@@ -177,3 +177,15 @@
 .ab-facts a:hover::after { transform: translateX(3px); }
 .ab-played__app { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); object-fit: cover; }
 .ab-played li:has(.ab-played__app) .ab-played__icon { width: 26px; height: 26px; opacity: 1; }
+
+/* Virtual games: PC, Mobile and Console side by side */
+.ab-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); column-gap: clamp(20px, 3vw, 36px); }
+.ab-screens__col h4 { font-family: var(--ab-hand-f); font-size: 1.6rem; font-weight: 700; line-height: var(--pad-line); margin: 0; text-decoration: underline; text-decoration-color: rgb(214 40 40 / 0.5); text-underline-offset: 4px; }
+.ab-screens__col h4 span { font-size: 1.1rem; color: var(--sp-ink-3); display: inline-block; margin-left: 6px; text-decoration: none; }
+.ab-played--one { grid-template-columns: minmax(0, 1fr); }
+.ab-played__empty b { color: var(--sp-ink-3); font-weight: 500; }
+.ab-played li { min-width: 0; }
+.ab-played .ab-check, .ab-played__icon { flex: none; }
+.ab-played b { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ab-played small { flex: none; white-space: nowrap; padding-left: 6px; }
+.ab-played--one small { display: none; }

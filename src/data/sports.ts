@@ -34,6 +34,7 @@ export const GAMES: Game[] = [
     { name: 'PUBG Mobile', platform: 'Mobile', genre: 'Battle royale', icon: '/games/pubg.png' },
     { name: 'Critical Ops', platform: 'Mobile', genre: 'Tactical shooter', icon: '/games/critical-ops.png' },
     { name: 'Half-Life 2', platform: 'PC', genre: 'Shooter', icon: '/games/half-life-2.svg' },
+    { name: 'N.O.V.A. 3', platform: 'Mobile', genre: 'Online shooter', icon: '/games/nova-3.svg' },
     { name: 'Clash of Clans', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-of-clans.png' },
     { name: 'Clash Royale', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-royale.png' },
     { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
