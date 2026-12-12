@@ -195,3 +195,14 @@
 .ab-screens__next li b { color: #4a5670; }
 .ab-played__link { color: var(--pad-red); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .ab-played__link:hover { color: var(--pad-ink); }
+
+/* A series (Assassin's Creed, Resident Evil…) grouped under one handwritten heading */
+.ab-played li.ab-series { display: block; height: auto; }
+.ab-series__head { margin: 0; height: var(--pad-line); display: flex; align-items: center; gap: 6px; font-family: var(--ab-hand-f); font-size: 1.45rem; font-weight: 700; color: var(--pad-ink); }
+.ab-series__head::before { content: '▸'; color: var(--pad-red); font-size: 1rem; }
+.ab-series__head span { font-size: 1rem; color: var(--sp-ink-3); font-weight: 500; }
+.ab-series ul { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px dotted rgb(214 40 40 / 0.35); margin-left: 6px; }
+.ab-series li { display: flex; align-items: center; gap: 10px; height: var(--pad-line); }
+.ab-screens__next .ab-played { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.ab-screens__next .ab-played { display: block; columns: 2 260px; column-gap: 32px; }
+.ab-screens__next .ab-played > li { break-inside: avoid; }

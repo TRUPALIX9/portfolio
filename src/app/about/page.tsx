@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Caveat, Fredoka } from 'next/font/google';
 import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, Moon, Mountain, Plane } from 'lucide-react';
 import { ADVENTURES, ADVENTURE_CATEGORIES } from '@/data/adventures';
-import { GAMES, SPORTS } from '@/data/sports';
+import { GAMES, SPORTS, type Game } from '@/data/sports';
 import SportIcon from '@/components/spec/SportIcon';
 import { getTravelData } from '@/utils/travel-store';
 import './about.css';
@@ -59,6 +59,43 @@ function Check({ done }: { done: boolean }) {
             <path className="ab-check__box" d="M4.5 5.2c6-.6 12.6-.9 19-.3.5 6 .7 12.2.2 18.4-6.3.6-12.7.5-19 .1-.4-6-.6-12.1-.2-18.2Z" />
             {done && <path className="ab-check__tick" d="M7 14.5c2 1.6 3.6 3.6 5 6 3.1-6.4 7.6-11.8 13.5-16" />}
         </svg>
+    );
+}
+
+
+/** One game row on the pad. */
+function GameRow({ g, done, label }: { g: Game; done: boolean; label?: string }) {
+    return (
+        <li data-status={done ? 'done' : 'planned'}>
+            <Check done={done} />
+            <span className="ab-played__icon">{g.icon ? <Image src={g.icon} alt="" width={26} height={26} className="ab-played__app" unoptimized /> : <SportIcon name="games" />}</span>
+            <b>{g.href ? <a href={g.href} className="ab-played__link">{label ?? g.name} ↗</a> : (label ?? g.name)}</b>
+        </li>
+    );
+}
+
+/** A list of games where a series (Assassin's Creed, Resident Evil…) sits together under one heading. */
+function GameList({ games, done }: { games: Game[]; done: boolean }) {
+    const groups: { key: string; series?: string; items: Game[] }[] = [];
+    for (const g of games) {
+        const hit = g.series && groups.find((x) => x.series === g.series);
+        if (hit) hit.items.push(g);
+        else groups.push({ key: g.series ?? g.name, series: g.series, items: [g] });
+    }
+    return (
+        <ul className="ab-played ab-played--one">
+            {groups.map((grp) => grp.items.length === 1 ? <GameRow key={grp.key} g={grp.items[0]} done={done} /> : (
+                <li key={grp.key} className="ab-series">
+                    <p className="ab-series__head">{grp.series} <span>{grp.items.length}</span></p>
+                    <ul>
+                        {grp.items.map((g) => {
+                            const short = g.name.replace(new RegExp(`^(${grp.series}|AC|COD|GTA)[: ]*`), '').trim();
+                            return <GameRow key={g.name} g={g} done={done} label={short || g.name} />;
+                        })}
+                    </ul>
+                </li>
+            ))}
+        </ul>
     );
 }
 
@@ -164,34 +201,16 @@ export default async function AboutPage() {
                                 return (
                                     <div key={screen} className="ab-screens__col">
                                         <h4>{screen} <span>{list.length}</span></h4>
-                                        <ul className="ab-played ab-played--one">
-                                            {list.length ? list.map((g) => (
-                                                <li key={g.name}>
-                                                    <Check done />
-                                                    <span className="ab-played__icon">{g.icon ? <Image src={g.icon} alt="" width={26} height={26} className="ab-played__app" unoptimized /> : <SportIcon name="games" />}</span>
-                                                    <b>{g.href ? <a href={g.href} className="ab-played__link">{g.name} ↗</a> : g.name}</b>
-                                                    {g.genre && <small>{g.genre}</small>}
-                                                </li>
-                                            )) : (
-                                                <li className="ab-played__empty"><Check done={false} /><b>Nothing yet</b></li>
-                                            )}
-                                        </ul>
+                                        {list.length ? <GameList games={list} done /> : (
+                                            <ul className="ab-played ab-played--one"><li className="ab-played__empty"><Check done={false} /><b>Nothing yet</b></li></ul>
+                                        )}
                                     </div>
                                 );
                             })}
                         </div>
                         <div className="ab-screens__next">
                             <h4>Up next <span>{PENDING.length} still to play</span></h4>
-                            <ul className="ab-played">
-                                {PENDING.map((g) => (
-                                    <li key={g.name} data-status="planned">
-                                        <Check done={false} />
-                                        <span className="ab-played__icon">{g.icon ? <Image src={g.icon} alt="" width={26} height={26} className="ab-played__app" unoptimized /> : <SportIcon name="games" />}</span>
-                                        <b>{g.name}</b>
-                                        <small>{g.platform}</small>
-                                    </li>
-                                ))}
-                            </ul>
+                            <GameList games={PENDING} done={false} />
                         </div>
                     </div>
                 </section>
