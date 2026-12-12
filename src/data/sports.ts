@@ -36,7 +36,6 @@ export const GAMES: Game[] = [
     { name: 'Valorant', platform: 'PC', genre: 'Tactical shooter', icon: '/games/valorant.svg' },
     { name: 'Marvel Rivals', platform: 'PC', genre: 'Hero shooter', icon: '/games/marvel-rivals.jpg' },
     { name: 'COD MW', platform: 'PC', genre: 'Shooter', icon: '/games/cod-mw.jpg' },
-    { name: 'COD WWII', platform: 'PC', genre: 'Shooter', icon: '/games/cod-ww2.jpg' },
     { name: 'Project IGI', platform: 'PC', genre: 'Stealth shooter', icon: '/games/igi.svg' },
     { name: 'Delta Force', platform: 'PC', genre: 'Shooter', icon: '/games/delta-force.jpg' },
     { name: 'Half-Life 2', platform: 'PC', genre: 'Shooter', icon: '/games/half-life-2.jpg' },
@@ -44,11 +43,9 @@ export const GAMES: Game[] = [
     { name: 'Just Cause 3', platform: 'PC', genre: 'Open world', icon: '/games/just-cause-3.jpg' },
     { name: "AC Origins", platform: 'PC', genre: 'Action RPG', icon: '/games/ac-origins.jpg' },
     { name: 'Prince of Persia (all)', platform: 'PC', genre: 'Action adventure', icon: '/games/prince-of-persia.jpg' },
-    { name: 'It Takes Two', platform: 'PC', genre: 'Co-op adventure', icon: '/games/it-takes-two.jpg' },
     { name: 'Minecraft', platform: 'PC', genre: 'Sandbox', icon: '/games/minecraft.png' },
     { name: 'Hearts', platform: 'PC', genre: 'Card game', icon: '/games/hearts.svg' },
     { name: 'Rocket League', platform: 'PC', genre: 'Car football', icon: '/games/rocket-league.jpg' },
-    { name: 'Forza Horizon 6', platform: 'PC', genre: 'Racing', icon: '/games/forza-horizon-6.jpg' },
     // Mobile
     { name: 'COD Mobile', platform: 'Mobile', genre: 'Shooter', icon: '/games/cod-mobile.png' },
     { name: 'PUBG Mobile', platform: 'Mobile', genre: 'Battle royale', icon: '/games/pubg.png' },
@@ -61,6 +58,9 @@ export const GAMES: Game[] = [
     { name: 'WildCraft', platform: 'Mobile', genre: 'Animal sim', icon: '/games/wildcraft.png' },
     { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
     // Console
+    { name: 'COD WWII', platform: 'Console', genre: 'Shooter', icon: '/games/cod-ww2.jpg' },
+    { name: 'It Takes Two', platform: 'Console', genre: 'Co-op adventure', icon: '/games/it-takes-two.jpg' },
+    { name: 'Forza Horizon 6', platform: 'Console', genre: 'Racing', icon: '/games/forza-horizon-6.jpg' },
     { name: 'Mario Kart', platform: 'Console', genre: 'Racing', icon: '/games/mario-kart.png' },
     // Both
     { name: 'Chess.com', platform: 'Mobile & PC', genre: 'Chess', icon: '/games/chess-com.png' },
