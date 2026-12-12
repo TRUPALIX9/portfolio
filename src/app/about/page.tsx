@@ -169,7 +169,7 @@ export default async function AboutPage() {
                                                 <li key={g.name}>
                                                     <Check done />
                                                     <span className="ab-played__icon">{g.icon ? <Image src={g.icon} alt="" width={26} height={26} className="ab-played__app" unoptimized /> : <SportIcon name="games" />}</span>
-                                                    <b>{g.name}</b>
+                                                    <b>{g.href ? <a href={g.href} className="ab-played__link">{g.name} ↗</a> : g.name}</b>
                                                     {g.genre && <small>{g.genre}</small>}
                                                 </li>
                                             )) : (

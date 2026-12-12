@@ -193,3 +193,5 @@
 .ab-screens__next h4 { font-family: var(--ab-hand-f); font-size: 1.6rem; font-weight: 700; line-height: var(--pad-line); margin: 0; color: var(--pad-red); }
 .ab-screens__next h4 span { font-size: 1.1rem; color: var(--sp-ink-3); margin-left: 6px; }
 .ab-screens__next li b { color: #4a5670; }
+.ab-played__link { color: var(--pad-red); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.ab-played__link:hover { color: var(--pad-ink); }

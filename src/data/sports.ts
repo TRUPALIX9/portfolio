@@ -27,7 +27,7 @@ export const SPORTS: Sport[] = [
 ];
 
 /** Video games Trupal has played: mobile and PC in one list, tagged by platform. Only what Trupal has told us. */
-export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string; /** Icon in /public/games. */ icon?: string; /** Not played yet, on the to-play list. */ pending?: boolean };
+export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string; /** Icon in /public/games. */ icon?: string; /** Not played yet, on the to-play list. */ pending?: boolean; /** Link out, e.g. a game I made. */ href?: string };
 
 export const GAMES: Game[] = [
     // PC
@@ -46,10 +46,16 @@ export const GAMES: Game[] = [
     { name: 'GTA V', platform: 'PC', genre: 'Open world', icon: '/games/gta-5.jpg' },
     { name: 'Just Cause 3', platform: 'PC', genre: 'Open world', icon: '/games/just-cause-3.jpg' },
     { name: "AC Origins", platform: 'PC', genre: 'Action RPG', icon: '/games/ac-origins.jpg' },
-    { name: 'Prince of Persia (all)', platform: 'PC', genre: 'Action adventure', icon: '/games/prince-of-persia.jpg' },
+    { name: 'Prince of Persia: The Sands of Time', platform: 'PC', genre: 'Action adventure', icon: '/games/pop-sands.jpg' },
+    { name: 'Prince of Persia: Warrior Within', platform: 'PC', genre: 'Action adventure', icon: '/games/pop-warrior.jpg' },
+    { name: 'Prince of Persia: The Two Thrones', platform: 'PC', genre: 'Action adventure', icon: '/games/pop-two-thrones.jpg' },
+    { name: 'Prince of Persia (2008)', platform: 'PC', genre: 'Action adventure', icon: '/games/pop-2008.jpg' },
+    { name: 'Prince of Persia: The Forgotten Sands', platform: 'PC', genre: 'Action adventure', icon: '/games/pop-forgotten.jpg' },
+    { name: 'Prince of Persia: The Lost Crown', platform: 'PC', genre: 'Action adventure', icon: '/games/pop-lost-crown.jpg' },
     { name: 'Minecraft', platform: 'PC', genre: 'Sandbox', icon: '/games/minecraft.png' },
     { name: 'Rocket League', platform: 'PC', genre: 'Car football', icon: '/games/rocket-league.jpg' },
-    // Mobile
+    // Mobile (my own game first)
+    { name: 'LogicSprint (mine)', platform: 'Mobile', genre: 'Brain games', icon: '/games/logicsprint.png', href: 'https://logicsprint.trueorfalse.dev' },
     { name: 'COD Mobile', platform: 'Mobile', genre: 'Shooter', icon: '/games/cod-mobile.png' },
     { name: 'PUBG Mobile', platform: 'Mobile', genre: 'Battle royale', icon: '/games/pubg.png' },
     { name: 'Critical Ops', platform: 'Mobile', genre: 'Tactical shooter', icon: '/games/critical-ops.png' },
@@ -59,7 +65,6 @@ export const GAMES: Game[] = [
     { name: 'Clash of Clans', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-of-clans.png' },
     { name: 'Clash Royale', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-royale.png' },
     { name: 'Hearthstone', platform: 'Mobile', genre: 'Card strategy', icon: '/games/hearthstone.png' },
-    { name: 'LogicSprint (mine)', platform: 'Mobile', genre: 'Brain games', icon: '/games/logicsprint.png' },
     { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
     // Console
     { name: 'Mortal Kombat', platform: 'Console', genre: 'Fighting', icon: '/games/mortal-kombat.jpg' },
