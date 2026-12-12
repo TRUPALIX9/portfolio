@@ -32,15 +32,15 @@ export const ADVENTURES: Adventure[] = [
     { activity: 'Parasailing', category: 'Air', status: 'done' },
     { activity: 'Skydiving', category: 'Air', status: 'planned' },
 
-    { activity: 'Scuba diving', category: 'Water', status: 'done' },
-    { activity: 'Snorkelling', category: 'Water', status: 'done' },
+    { activity: 'Scuba diving', category: 'Water', status: 'done', items: ['Beyt Dwarka, Gujarat'] },
+    { activity: 'Snorkelling', category: 'Water', status: 'done', items: ['Andaman Islands'] },
     // Photos to come from Trupal.
     { activity: 'White-water rafting', category: 'Water', status: 'done', items: ['Rishikesh · Mar 2024', 'Ottawa · Jul 2025'] },
-    { activity: 'Kayaking', category: 'Water', status: 'done' },
-    { activity: 'Canoeing', category: 'Water', status: 'done' },
-    { activity: 'Paddle boating', category: 'Water', status: 'done' },
-    { activity: 'Jet ski', category: 'Water', status: 'done' },
-    { activity: 'Surfing', category: 'Water', status: 'done', note: 'A basic session' },
+    { activity: 'Kayaking', category: 'Water', status: 'done', note: 'Any chance I get' },
+    { activity: 'Canoeing', category: 'Water', status: 'done', note: 'Any chance I get' },
+    { activity: 'Paddle boating', category: 'Water', status: 'done', note: 'Any chance I get' },
+    { activity: 'Jet ski', category: 'Water', status: 'done', note: 'Any chance I get' },
+    { activity: 'Surfing', category: 'Water', status: 'done', note: 'A basic session', items: ['California coast, near Santa Barbara'] },
 
     { activity: 'Trekking', category: 'Land', status: 'done', note: 'Backpacking treks and day hikes', items: ['Kedarkantha', 'Bhrigu Lake'] },
     { activity: 'Camping', category: 'Land', status: 'done' },
