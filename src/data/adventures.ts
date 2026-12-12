@@ -20,7 +20,7 @@ export type Adventure = {
 export const ADVENTURE_CATEGORIES: { id: AdventureCategory; label: string }[] = [
     { id: 'Air', label: 'Air' },
     { id: 'Water', label: 'Water' },
-    { id: 'Land', label: 'Land & thrills' },
+    { id: 'Land', label: 'Land and thrills' },
 ];
 
 export const ADVENTURES: Adventure[] = [
