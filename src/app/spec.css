@@ -1356,9 +1356,16 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .rd-lines .rd-no { color: #7b4bb7; opacity: 1; }
 .rd-lines__langs { display: flex; gap: 6px; flex-wrap: wrap; }
 .rd-lines__langs span { padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid #e3d9f2; font-size: 0.78rem; color: #6a5a85; }
-.rd-lines blockquote { margin: 0.2rem 0 0; padding: 0.2rem 0 0.2rem 0.9rem; border-left: 3px solid #b48be6; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.04rem; line-height: 1.5; }
 .rd-lines blockquote p { margin: 0; flex: none; font-size: inherit; }
-.rd-lines blockquote small { display: block; margin-top: 4px; font-style: normal; font-size: 0.78rem; color: #6a5a85; }
 .rd-lines > p { color: #5a4d70; }
 .rd-lines .rd-go { color: #7b4bb7; }
 .rd-about__list li { height: auto; min-height: 30px; line-height: 1.1; }
+
+/* DOC-04 as a quote card: big curly marks around the line */
+.rd-lines__quote { position: relative; margin: 0.6rem 0 0; padding: 1.4rem 1.6rem 1rem; border: none; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.15rem; line-height: 1.55; color: #2b1f3f; }
+.rd-lines__mark { position: absolute; font-family: Georgia, 'Times New Roman', serif; font-style: normal; font-size: 4.6rem; line-height: 1; color: #b48be6; opacity: 0.85; pointer-events: none; }
+.rd-lines__mark--open { top: -0.6rem; left: -0.2rem; }
+.rd-lines__mark--close { bottom: -2.2rem; right: -0.2rem; }
+.rd-lines__quote small { margin-top: 0.6rem; }
+.rd-lines__about { margin-top: 1.2rem; font-family: Georgia, 'Times New Roman', serif; font-style: italic; text-align: center; color: #6a5a85 !important; }
+.rd-lines .rd-go { align-self: center; }
