@@ -653,7 +653,7 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .sp-pin:hover .sp-pin__leg { background: var(--sp-accent); }
 
 /* Home: related documents, each in its page's own look */
-.rd { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; --rd-r: var(--rd-round), 'Fredoka', system-ui, sans-serif; --rd-h: var(--rd-hand), 'Caveat', cursive; }
+.rd { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; --rd-r: var(--rd-round), 'Fredoka', system-ui, sans-serif; --rd-h: var(--rd-hand), 'Caveat', cursive; }
 .rd-card { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.2rem 1.2rem; min-height: 320px; transition: transform 200ms cubic-bezier(.3, 1.5, .5, 1), box-shadow 200ms; }
 .rd-card:hover { transform: translateY(-4px) rotate(-0.6deg); }
 .rd-no { font-family: var(--sp-mono); font-size: 0.66rem; letter-spacing: 0.08em; opacity: 0.6; }
@@ -693,7 +693,7 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .rd-travel p { color: #3f4a5c; }
 .rd-travel .rd-go { color: #3a86ff; }
 
-@media (max-width: 1000px) { .rd { grid-template-columns: minmax(0, 1fr); } .rd-card { min-height: 0; } }
+@media (max-width: 700px) { .rd { grid-template-columns: minmax(0, 1fr); } .rd-card { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .rd-card:hover, .rd-about:hover .rd-about__polaroid, .rd-binge:hover .rd-binge__bar i { transform: none; } .rd-binge__live i { animation: none; } }
 
 /* Home: platforms as a folder with four tabs */
@@ -1309,15 +1309,6 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .sp-hero { margin-bottom: 1.6rem; }
 .sp-hero__lede { max-width: 48ch; padding-left: 0.85rem; border-left: 3px solid var(--sp-accent); font-size: clamp(0.95rem, 3cqi, 1.15rem); line-height: 1.5; color: var(--sp-ink-2); }
 
-/* Lines at the end of the home page: the newest line from each notebook */
-.sp-lines__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
-.sp-lines__card { margin: 0; padding: 18px 18px 16px; border: 1px solid var(--sp-rule); background: var(--sp-card); display: flex; flex-direction: column; gap: 10px; }
-.sp-lines__card figcaption { font-family: var(--sp-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sp-accent); }
-.sp-lines__card blockquote { margin: 0; font-size: 1.08rem; line-height: 1.55; color: var(--sp-ink); }
-.sp-lines__card blockquote p { margin: 0; }
-.sp-lines__card small { color: var(--sp-ink-3); font-size: 0.8rem; }
-.sp-lines__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--sp-mono); font-size: 0.82rem; color: var(--sp-ink-2); }
-.sp-lines__more:hover { color: var(--sp-accent); }
 
 /* DOC-01 redesign: a page from the About notepad */
 .rd-about {
@@ -1359,3 +1350,15 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .rd-tv__leg--l { left: 22%; transform: rotate(14deg); }
 .rd-tv__leg--r { right: 22%; transform: rotate(-14deg); }
 @media (prefers-reduced-motion: reduce) { .rd-binge:hover .rd-tv__panel i:first-child { transform: none; } }
+
+/* DOC-04: Lines, a page from the poetry notebook */
+.rd-lines { border-radius: 6px; border: 1px solid #e3d9f2; color: #2b1f3f; background: linear-gradient(180deg, #fbf7ff, #f3ecfd); box-shadow: 0 18px 36px -26px rgb(70 40 120 / 0.45); }
+.rd-lines .rd-no { color: #7b4bb7; opacity: 1; }
+.rd-lines__langs { display: flex; gap: 6px; flex-wrap: wrap; }
+.rd-lines__langs span { padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid #e3d9f2; font-size: 0.78rem; color: #6a5a85; }
+.rd-lines blockquote { margin: 0.2rem 0 0; padding: 0.2rem 0 0.2rem 0.9rem; border-left: 3px solid #b48be6; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.04rem; line-height: 1.5; }
+.rd-lines blockquote p { margin: 0; flex: none; font-size: inherit; }
+.rd-lines blockquote small { display: block; margin-top: 4px; font-style: normal; font-size: 0.78rem; color: #6a5a85; }
+.rd-lines > p { color: #5a4d70; }
+.rd-lines .rd-go { color: #7b4bb7; }
+.rd-about__list li { height: auto; min-height: 30px; line-height: 1.1; }
