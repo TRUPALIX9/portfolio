@@ -4,6 +4,9 @@ import { SITE_URL } from '@/data/site';
 import { STUDIO, STUDIO_TREE } from '@/data/studio';
 import { CURRENT_JOB } from '@/data/career';
 
+// Lines and related documents come from MongoDB; edits revalidate this page.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
     alternates: { canonical: '/' },
 };

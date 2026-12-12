@@ -1308,3 +1308,13 @@ html:has(.sp-page), html:has(.sp-page) body { background: var(--sp-paper); }
 .sp-sub b { color: var(--sp-accent); font-size: 1.1em; }
 .sp-hero { margin-bottom: 1.6rem; }
 .sp-hero__lede { max-width: 48ch; padding-left: 0.85rem; border-left: 3px solid var(--sp-accent); font-size: clamp(0.95rem, 3cqi, 1.15rem); line-height: 1.5; color: var(--sp-ink-2); }
+
+/* Lines at the end of the home page: the newest line from each notebook */
+.sp-lines__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.sp-lines__card { margin: 0; padding: 18px 18px 16px; border: 1px solid var(--sp-rule); background: var(--sp-card); display: flex; flex-direction: column; gap: 10px; }
+.sp-lines__card figcaption { font-family: var(--sp-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sp-accent); }
+.sp-lines__card blockquote { margin: 0; font-size: 1.08rem; line-height: 1.55; color: var(--sp-ink); }
+.sp-lines__card blockquote p { margin: 0; }
+.sp-lines__card small { color: var(--sp-ink-3); font-size: 0.8rem; }
+.sp-lines__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--sp-mono); font-size: 0.82rem; color: var(--sp-ink-2); }
+.sp-lines__more:hover { color: var(--sp-accent); }

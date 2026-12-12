@@ -205,6 +205,7 @@ export async function revalidateLines() {
     try {
         const { revalidatePath } = await import('next/cache');
         revalidatePath('/lines');
+        revalidatePath('/');
     } catch {
         // Outside a request (scripts); the page revalidates on its own timer.
     }
