@@ -44,7 +44,6 @@ export const GAMES: Game[] = [
     { name: "AC Origins", platform: 'PC', genre: 'Action RPG', icon: '/games/ac-origins.jpg' },
     { name: 'Prince of Persia (all)', platform: 'PC', genre: 'Action adventure', icon: '/games/prince-of-persia.jpg' },
     { name: 'Minecraft', platform: 'PC', genre: 'Sandbox', icon: '/games/minecraft.png' },
-    { name: 'Hearts', platform: 'PC', genre: 'Card game', icon: '/games/hearts.svg' },
     { name: 'Rocket League', platform: 'PC', genre: 'Car football', icon: '/games/rocket-league.jpg' },
     // Mobile
     { name: 'COD Mobile', platform: 'Mobile', genre: 'Shooter', icon: '/games/cod-mobile.png' },
@@ -55,6 +54,7 @@ export const GAMES: Game[] = [
     { name: 'Asphalt 6 to 9', platform: 'Mobile', genre: 'Racing', icon: '/games/asphalt.png' },
     { name: 'Clash of Clans', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-of-clans.png' },
     { name: 'Clash Royale', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-royale.png' },
+    { name: 'Hearthstone', platform: 'Mobile', genre: 'Card strategy', icon: '/games/hearthstone.png' },
     { name: 'WildCraft', platform: 'Mobile', genre: 'Animal sim', icon: '/games/wildcraft.png' },
     { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
     // Console
