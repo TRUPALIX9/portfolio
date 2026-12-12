@@ -14,6 +14,7 @@ export const SUBDOMAINS = {
     travel: { path: '/travel', label: 'Travel' },
     link: { path: '/links', label: 'Links' },
     social: { path: '/social', label: 'Social' },
+    lines: { path: '/lines', label: 'Lines' },
 } as const;
 export type Subdomain = keyof typeof SUBDOMAINS;
 export const subdomainUrl = (sub: Subdomain) => `https://${sub}.trupalpatel.com`;
