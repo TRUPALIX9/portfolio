@@ -3,7 +3,7 @@
     "portfolio": {
       "type": "http",
       "url": "https://www.trupalpatel.com/api/mcp",
-      "headers": { "Authorization": "Bearer ${LINES_MCP_TOKEN}" }
+      "headers": { "Authorization": "Bearer ${PORTFOLIO_KEY}" }
     }
   }
 }

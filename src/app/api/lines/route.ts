@@ -12,8 +12,8 @@ export async function GET(request: Request) {
     if (!(await isAuthorizedRequest(request))) return unauthorized();
     try {
         const lines = await listLines();
-        const token = process.env.LINES_MCP_TOKEN;
-        return NextResponse.json({ lines, mcp: token ? { url: `/api/mcp/${token}` } : null });
+        const key = process.env.KEY;
+        return NextResponse.json({ lines, mcp: key ? { url: `/api/mcp/${encodeURIComponent(key)}` } : null });
     } catch (err) {
         return failed(err);
     }

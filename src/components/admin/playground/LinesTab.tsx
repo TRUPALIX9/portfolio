@@ -217,17 +217,17 @@ export function LinesTab({ refreshKey, onUnauthorized }: { refreshKey: number; o
                 )}
             </Panel>
 
-            <Panel title="Connect Claude (MCP)" description="Add this as a custom connector in Claude. Then share a reel or text in any chat and Claude follows the Lines rules, asks you what to keep, and saves drafts here.">
+            <Panel title="Portfolio MCP" description="One connector for Lines, True TV and Travel. Add it as a custom connector in Claude; it uses your playground KEY.">
                 {mcp ? (
                     <div style={{ display: "grid", gap: "0.6rem" }}>
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                             <input readOnly aria-label="MCP connector URL" value={fullUrl} onFocus={(e) => e.target.select()} style={{ ...inputStyle, flex: "1 1 320px", fontFamily: "var(--font-mono, monospace)", fontSize: "0.8rem" }} />
                             <button type="button" style={buttonStyle} onClick={async () => { await navigator.clipboard.writeText(fullUrl); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Copied" : "Copy"}</button>
                         </div>
-                        <p style={{ margin: 0, fontSize: "0.82rem", color: colors.ink3 }}>The URL contains your secret token: keep it private. To revoke it, change LINES_MCP_TOKEN in Vercel and redeploy.</p>
+                        <p style={{ margin: 0, fontSize: "0.82rem", color: colors.ink3 }}>The URL contains your KEY: keep it private. Changing KEY in Vercel changes this URL too.</p>
                     </div>
                 ) : (
-                    <p style={{ margin: 0, color: colors.warn }}>Not set up: add a long random LINES_MCP_TOKEN environment variable (locally in .env.local, and in Vercel), then reload.</p>
+                    <p style={{ margin: 0, color: colors.warn }}>KEY is not set.</p>
                 )}
             </Panel>
         </div>
