@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Caveat, Fredoka } from 'next/font/google';
-import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, Moon, Mountain, Plane, Trophy } from 'lucide-react';
+import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, Moon, Mountain, Plane } from 'lucide-react';
 import { ADVENTURES, ADVENTURE_CATEGORIES } from '@/data/adventures';
 import { GAMES, SPORTS } from '@/data/sports';
 import SportIcon from '@/components/spec/SportIcon';
@@ -33,7 +33,6 @@ const facts = (countries: number) => [
     { icon: <House size={18} aria-hidden="true" />, label: 'Grew up in', value: 'Ahmedabad, India' },
     { icon: <Mountain size={18} aria-hidden="true" />, label: 'Adventures', value: `${DONE.length} done, ${PLANNED.length} next`, href: '#adventures' },
     { icon: <Plane size={18} aria-hidden="true" />, label: 'Travel', value: `${countries} countries`, href: '/travel' },
-    { icon: <Trophy size={18} aria-hidden="true" />, label: 'Plays', value: `${SPORTS.length} sports${GAMES.length ? `, ${GAMES.length} games` : ' and games'}`, href: '#sports' },
     { icon: <Clapperboard size={18} aria-hidden="true" />, label: 'Watches', value: 'Way too many series', href: '/binge' },
     { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: 'Moon Knight', href: '/binge?mode=marvel' },
 ];
