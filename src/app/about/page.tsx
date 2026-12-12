@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     alternates: { canonical: '/about' },
 };
 
+const PLAYED = GAMES.filter((g) => !g.pending);
+const PENDING = GAMES.filter((g) => g.pending);
+
 const DONE = ADVENTURES.filter((a) => a.status === 'done');
 const PLANNED = ADVENTURES.filter((a) => a.status === 'planned');
 
@@ -136,7 +139,7 @@ export default async function AboutPage() {
 
                 {/* 3 · Sports */}
                 <section id="sports" className="sp-section">
-                    <Head no={2} kicker={`${SPORTS.length + Math.max(GAMES.length, 1)} and counting`} title="Games I play" />
+                    <Head no={2} kicker={`${SPORTS.length + PLAYED.length} played · ${PENDING.length} up next`} title="Games I play" />
                     {/* Real: on a field or court */}
                     <div className="ab-world ab-pad" data-world="real">
                         <h3 className="ab-world__head"><b>Real</b><span>on the field, the court and the track</span><i>{SPORTS.length}</i></h3>
@@ -154,10 +157,10 @@ export default async function AboutPage() {
 
                     {/* Virtual: one list each for PC, mobile and console */}
                     <div className="ab-world ab-pad" data-world="virtual">
-                        <h3 className="ab-world__head"><b>Virtual</b><span>on a screen</span><i>{GAMES.length}</i></h3>
+                        <h3 className="ab-world__head"><b>Virtual</b><span>on a screen</span><i>{PLAYED.length}</i></h3>
                         <div className="ab-screens">
                             {(['PC', 'Mobile', 'Console'] as const).map((screen) => {
-                                const list = GAMES.filter((g) => g.platform === screen || (screen !== 'Console' && g.platform === 'Mobile & PC'));
+                                const list = PLAYED.filter((g) => g.platform === screen || (screen !== 'Console' && g.platform === 'Mobile & PC'));
                                 return (
                                     <div key={screen} className="ab-screens__col">
                                         <h4>{screen} <span>{list.length}</span></h4>
@@ -176,6 +179,19 @@ export default async function AboutPage() {
                                     </div>
                                 );
                             })}
+                        </div>
+                        <div className="ab-screens__next">
+                            <h4>Up next <span>{PENDING.length} still to play</span></h4>
+                            <ul className="ab-played">
+                                {PENDING.map((g) => (
+                                    <li key={g.name} data-status="planned">
+                                        <Check done={false} />
+                                        <span className="ab-played__icon">{g.icon ? <Image src={g.icon} alt="" width={26} height={26} className="ab-played__app" unoptimized /> : <SportIcon name="games" />}</span>
+                                        <b>{g.name}</b>
+                                        <small>{g.platform}</small>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </div>
                 </section>

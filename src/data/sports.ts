@@ -27,7 +27,7 @@ export const SPORTS: Sport[] = [
 ];
 
 /** Video games Trupal has played: mobile and PC in one list, tagged by platform. Only what Trupal has told us. */
-export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string; /** Icon in /public/games. */ icon?: string };
+export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string; /** Icon in /public/games. */ icon?: string; /** Not played yet, on the to-play list. */ pending?: boolean };
 
 export const GAMES: Game[] = [
     // PC
@@ -39,8 +39,6 @@ export const GAMES: Game[] = [
     { name: 'Project IGI', platform: 'PC', genre: 'Stealth shooter', icon: '/games/igi.svg' },
     { name: 'Delta Force', platform: 'PC', genre: 'Shooter', icon: '/games/delta-force.jpg' },
     { name: 'Half-Life 2', platform: 'PC', genre: 'Shooter', icon: '/games/half-life-2.jpg' },
-    { name: 'GTA', platform: 'PC', genre: 'Open world', icon: '/games/gta-1.svg' },
-    { name: 'GTA 2', platform: 'PC', genre: 'Open world', icon: '/games/gta-2.svg' },
     { name: 'GTA III', platform: 'PC', genre: 'Open world', icon: '/games/gta-3.jpg' },
     { name: 'GTA Vice City', platform: 'PC', genre: 'Open world', icon: '/games/gta-vc.jpg' },
     { name: 'GTA San Andreas', platform: 'PC', genre: 'Open world', icon: '/games/gta-sa.jpg' },
@@ -64,10 +62,19 @@ export const GAMES: Game[] = [
     { name: 'LogicSprint (mine)', platform: 'Mobile', genre: 'Brain games', icon: '/games/logicsprint.png' },
     { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
     // Console
+    { name: 'Metal Gear Solid 3', platform: 'Console', genre: 'Stealth', icon: '/games/mgs3.jpg' },
     { name: 'COD WWII', platform: 'Console', genre: 'Shooter', icon: '/games/cod-ww2.jpg' },
     { name: 'It Takes Two', platform: 'Console', genre: 'Co-op adventure', icon: '/games/it-takes-two.jpg' },
     { name: 'Forza Horizon 6', platform: 'Console', genre: 'Racing', icon: '/games/forza-horizon-6.jpg' },
     { name: 'Mario Kart', platform: 'Console', genre: 'Racing', icon: '/games/mario-kart.png' },
+    // To play next
+    { name: 'God of War', platform: 'Console', genre: 'Action', icon: '/games/god-of-war.jpg', pending: true },
+    { name: 'Uncharted 1 to 4', platform: 'Console', genre: 'Action adventure', icon: '/games/uncharted.jpg', pending: true },
+    { name: 'Resident Evil', platform: 'Console', genre: 'Survival horror', icon: '/games/resident-evil.jpg', pending: true },
+    { name: 'Red Dead Redemption 2', platform: 'Console', genre: 'Open world', icon: '/games/rdr2.jpg', pending: true },
+    { name: 'Cyberpunk 2077', platform: 'PC', genre: 'Open world RPG', icon: '/games/cyberpunk.jpg', pending: true },
+    { name: 'Just Cause 4', platform: 'PC', genre: 'Open world', icon: '/games/just-cause-4.jpg', pending: true },
+    { name: 'Raft', platform: 'PC', genre: 'Survival', icon: '/games/raft.jpg', pending: true },
     // Both
     { name: 'Chess.com', platform: 'Mobile & PC', genre: 'Chess', icon: '/games/chess-com.png' },
 ];
