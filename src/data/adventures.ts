@@ -2,7 +2,7 @@
  * Trupal's adventure log for the About page. Only what Trupal has told us: nothing is made up.
  * Add `where`, `when` and `photo` (a path under /public) once known.
  */
-export type AdventureCategory = 'Air' | 'Water' | 'Land' | 'Thrills';
+export type AdventureCategory = 'Air' | 'Water' | 'Land';
 
 export type Adventure = {
     activity: string;
@@ -20,8 +20,7 @@ export type Adventure = {
 export const ADVENTURE_CATEGORIES: { id: AdventureCategory; label: string }[] = [
     { id: 'Air', label: 'Air' },
     { id: 'Water', label: 'Water' },
-    { id: 'Land', label: 'Mountains & land' },
-    { id: 'Thrills', label: 'Thrills' },
+    { id: 'Land', label: 'Land & thrills' },
 ];
 
 export const ADVENTURES: Adventure[] = [
@@ -47,12 +46,12 @@ export const ADVENTURES: Adventure[] = [
 
     {
         activity: 'Theme parks',
-        category: 'Thrills',
+        category: 'Land',
         status: 'done',
         items: ['Six Flags Over Georgia', 'Universal Orlando', 'Dreamworld, Australia', "Canada's Wonderland, Toronto", 'Hersheypark, PA'],
     },
-    { activity: 'Escape room', category: 'Thrills', status: 'planned' },
-    { activity: 'Shooting range', category: 'Thrills', status: 'planned' },
+    { activity: 'Escape room', category: 'Land', status: 'planned' },
+    { activity: 'Shooting range', category: 'Land', status: 'planned' },
 
     { activity: 'Marathon', category: 'Land', status: 'planned', note: 'Some day' },
 ];
