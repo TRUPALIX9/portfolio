@@ -108,12 +108,14 @@ export default async function RelatedDocs() {
                 <span className="rd-no">DOC-04 · LINES</span>
                 <div className="rd-lines__langs" aria-hidden="true">{LANGS.map((l) => <span key={l.id}>{l.title}</span>)}</div>
                 {pick?.sher && (
-                    <blockquote lang={pick.id}>
+                    <blockquote lang={pick.id} className="rd-lines__quote">
+                        <span className="rd-lines__mark rd-lines__mark--open" aria-hidden="true">“</span>
                         {pick.sher.lines.map((line, i) => <p key={i}>{line}</p>)}
+                        <span className="rd-lines__mark rd-lines__mark--close" aria-hidden="true">”</span>
                         {pick.sher.author && <small>~ {pick.sher.author}</small>}
                     </blockquote>
                 )}
-                <p>{lineCount} lines I live by, in Hindi, English and Gujarati.</p>
+                <p className="rd-lines__about">“{lineCount} lines I live by, in Hindi, English and Gujarati.”</p>
                 <span className="rd-go">Open the notebooks →</span>
             </a>
         </div>
