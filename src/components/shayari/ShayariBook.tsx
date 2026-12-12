@@ -1,15 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { LANGS, POETS, POETS_TITLE, SHAYARI, THEMES, type Lang, type ThemeId } from '@/data/shayari';
+import { LANGS, POETS, POETS_TITLE, THEMES, type Lang, type Sher, type ThemeId } from '@/data/shayari';
+
+// The "Poets I read" section is hidden for now; the data stays in shayari.ts.
+const SHOW_POETS = false;
 
 /** The shayari page: three separate collections (Hindi, English, Gujarati), one tab each. */
-export default function ShayariBook() {
+export default function ShayariBook({ data }: { data: Record<Lang, Sher[]> }) {
     const [lang, setLang] = useState<Lang>('hi');
     const [roman, setRoman] = useState(false);
     const [theme, setTheme] = useState<ThemeId | null>(null);
     const meta = LANGS.find((l) => l.id === lang)!;
-    const all = SHAYARI[lang];
+    const all = data[lang];
     // Themes this language uses, most lines first: the popular ones lead.
     const counts = new Map<ThemeId, number>();
     all.forEach((s) => s.theme && counts.set(s.theme, (counts.get(s.theme) ?? 0) + 1));
@@ -38,7 +41,7 @@ export default function ShayariBook() {
                             onClick={() => setLang(l.id)}
                         >
                             <span className="sh-tab__title">{l.title}</span>
-                            <span className="sh-tab__sub" lang={l.id}>{l.native} · {SHAYARI[l.id].length}</span>
+                            <span className="sh-tab__sub" lang={l.id}>{l.native} · {data[l.id].length}</span>
                         </button>
                     ))}
                 </div>
@@ -100,7 +103,7 @@ export default function ShayariBook() {
                 )}
             </section>
 
-            {POETS[lang].length > 0 && (
+            {SHOW_POETS && POETS[lang].length > 0 && (
                 <section className="sh-poets" aria-labelledby="sh-poets-title">
                     <h2 id="sh-poets-title" lang={lang}>{POETS_TITLE[lang]}</h2>
                     <ul>
