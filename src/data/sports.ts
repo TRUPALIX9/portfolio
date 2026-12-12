@@ -28,5 +28,7 @@ export const SPORTS: Sport[] = [
 /** Video games Trupal has played: mobile and PC in one list, tagged by platform. Only what Trupal has told us. */
 export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string };
 
-// Trupal is sending the list; until it's filled in, the About page shows one "Video games" line.
-export const GAMES: Game[] = [];
+export const GAMES: Game[] = [
+    { name: 'Counter-Strike 2', platform: 'PC', genre: 'Tactical shooter' },
+    { name: 'Valorant', platform: 'PC', genre: 'Tactical shooter' },
+];

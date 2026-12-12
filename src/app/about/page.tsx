@@ -6,10 +6,7 @@ import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, M
 import { ADVENTURES, ADVENTURE_CATEGORIES } from '@/data/adventures';
 import { GAMES, SPORTS } from '@/data/sports';
 import SportIcon from '@/components/spec/SportIcon';
-import { totalRegions } from '@/data/travel';
 import { getTravelData } from '@/utils/travel-store';
-import { STICKER_PATHS } from '@/data/travel-stickers';
-import { INK } from '@/components/travel/shared';
 import './about.css';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--ab-round', display: 'swap' });
@@ -24,18 +21,8 @@ export const metadata: Metadata = {
 const DONE = ADVENTURES.filter((a) => a.status === 'done');
 const PLANNED = ADVENTURES.filter((a) => a.status === 'planned');
 
-/** Where each sticker sits on the travel banner: [country, x, y, size, tilt]. */
-const TRIP: [string, number, number, number, number][] = [
-    ['United States', 4, 18, 84, -8],
-    ['Canada', 62, 0, 66, 6],
-    ['India', 136, 22, 80, -4],
-    ['Nepal', 190, 6, 30, 10],
-    ['Australia', 214, 46, 72, 7],
-];
-
 const JUMPS = [
     { id: 'adventures', label: 'Adventures' },
-    { id: 'travel', label: 'Travel', href: '/travel' },
     { id: 'sports', label: 'Sports' },
     { id: 'opinions', label: 'Opinions' },
 ];
@@ -112,7 +99,7 @@ export default async function AboutPage() {
                 </section>
 
                 <nav className="ab-jump" aria-label="On this page">
-                    {JUMPS.map((j, i) => <a key={j.id} href={'href' in j ? j.href : `#${j.id}`}><span>{i + 1}</span>{j.label}</a>)}
+                    {JUMPS.map((j, i) => <a key={j.id} href={`#${j.id}`}><span>{i + 1}</span>{j.label}</a>)}
                 </nav>
 
                 {/* 1 · Adventures */}
@@ -147,29 +134,6 @@ export default async function AboutPage() {
                         </div>
                     </div>
                 </section>
-
-                {/* Travel lives on its own page; this is just the door */}
-                <Link href="/travel" id="travel" className="ab-trip">
-                    <svg viewBox="0 0 300 120" className="ab-trip__stickers" aria-hidden="true">
-                        <defs>
-                            <filter id="abLift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#1d2b4a" floodOpacity="0.3" /></filter>
-                            <linearGradient id="abGloss" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.5" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /></linearGradient>
-                        </defs>
-                        {TRIP.map(([name, x, y, size, r]) => (
-                            <g key={name} transform={`translate(${x} ${y}) rotate(${r} ${size / 2} ${size / 2}) scale(${size / 100})`} filter="url(#abLift)">
-                                <path d={STICKER_PATHS[name]} fill="#fff" stroke="#fff" strokeWidth={8} strokeLinejoin="round" />
-                                <path d={STICKER_PATHS[name]} fill={INK[name]} />
-                                <path d={STICKER_PATHS[name]} fill="url(#abGloss)" />
-                            </g>
-                        ))}
-                    </svg>
-                    <div className="ab-trip__text">
-                        <p className="ab-eyebrow">Places I’ve been</p>
-                        <h2>{countries.length} countries, {totalRegions(countries)} states and provinces</h2>
-                        <p>Every one is a sticker on the map. Open it and tell me where to go next.</p>
-                    </div>
-                    <span className="ab-cta">Open the sticker map <ArrowRight size={16} aria-hidden="true" /></span>
-                </Link>
 
                 {/* 3 · Sports */}
                 <section id="sports" className="sp-section">
