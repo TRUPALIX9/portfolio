@@ -29,14 +29,33 @@ export const SPORTS: Sport[] = [
 export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string; /** Icon in /public/games. */ icon?: string };
 
 export const GAMES: Game[] = [
+    // PC
     { name: 'Counter-Strike 2', platform: 'PC', genre: 'Tactical shooter', icon: '/games/cs2.svg' },
+    { name: 'Counter-Strike 1.6', platform: 'PC', genre: 'Tactical shooter', icon: '/games/cs-16.jpg' },
     { name: 'Valorant', platform: 'PC', genre: 'Tactical shooter', icon: '/games/valorant.svg' },
+    { name: 'Marvel Rivals', platform: 'PC', genre: 'Hero shooter', icon: '/games/marvel-rivals.jpg' },
+    { name: 'COD MW', platform: 'PC', genre: 'Shooter', icon: '/games/cod-mw.jpg' },
+    { name: 'COD WWII', platform: 'PC', genre: 'Shooter', icon: '/games/cod-ww2.jpg' },
+    { name: 'Half-Life 2', platform: 'PC', genre: 'Shooter', icon: '/games/half-life-2.jpg' },
+    { name: 'GTA (all but VI)', platform: 'PC', genre: 'Open world', icon: '/games/gta.jpg' },
+    { name: 'Just Cause 3', platform: 'PC', genre: 'Open world', icon: '/games/just-cause-3.jpg' },
+    { name: "AC Origins", platform: 'PC', genre: 'Action RPG', icon: '/games/ac-origins.jpg' },
+    { name: 'Prince of Persia (all)', platform: 'PC', genre: 'Action adventure', icon: '/games/prince-of-persia.jpg' },
+    { name: 'It Takes Two', platform: 'PC', genre: 'Co-op adventure', icon: '/games/it-takes-two.jpg' },
+    { name: 'Minecraft', platform: 'PC', genre: 'Sandbox', icon: '/games/minecraft.png' },
+    { name: 'Rocket League', platform: 'PC', genre: 'Car football', icon: '/games/rocket-league.jpg' },
+    { name: 'Forza Horizon 6', platform: 'PC', genre: 'Racing', icon: '/games/forza-horizon-6.jpg' },
+    // Mobile
+    { name: 'COD Mobile', platform: 'Mobile', genre: 'Shooter', icon: '/games/cod-mobile.png' },
     { name: 'PUBG Mobile', platform: 'Mobile', genre: 'Battle royale', icon: '/games/pubg.png' },
     { name: 'Critical Ops', platform: 'Mobile', genre: 'Tactical shooter', icon: '/games/critical-ops.png' },
-    { name: 'Half-Life 2', platform: 'PC', genre: 'Shooter', icon: '/games/half-life-2.svg' },
     { name: 'N.O.V.A. 3', platform: 'Mobile', genre: 'Online shooter', icon: '/games/nova-3.svg' },
+    { name: 'Asphalt 6 to 9', platform: 'Mobile', genre: 'Racing', icon: '/games/asphalt.png' },
     { name: 'Clash of Clans', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-of-clans.png' },
     { name: 'Clash Royale', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-royale.png' },
     { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
+    // Console
+    { name: 'Mario Kart', platform: 'Console', genre: 'Racing', icon: '/games/mario-kart.png' },
+    // Both
     { name: 'Chess.com', platform: 'Mobile & PC', genre: 'Chess', icon: '/games/chess-com.png' },
 ];
