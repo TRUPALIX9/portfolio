@@ -6,14 +6,13 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import PlacePicker, { type Pick } from './PlacePicker';
 import KindPicker from './KindPicker';
 import KindIcon from './KindIcon';
-import { CONTINENTS, EXPLORE, KINDS, continentOf, flagOf, mapsLink, type Continent, type ExploreKind, type ExploreSpot } from '@/data/explore';
+import { ACTIVITIES, CONTINENTS, KINDS, continentOf, flagOf, mapsLink, registerCountries, type Continent, type ExploreKind, type ExploreSpot } from '@/data/explore';
 
 /** Free vector tiles, no key needed. */
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const WORLD = { center: [20, 25] as [number, number], zoom: 1.9 };
 
 const keyOf = (s: ExploreSpot) => `${s.name}|${s.at.join(',')}`;
-const byKey = new Map(EXPLORE.map((s) => [keyOf(s), s]));
 
 function toGeoJSON(spots: ExploreSpot[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
     return {
@@ -37,7 +36,14 @@ const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * The someday list as a map you can browse: places from Trupal's own Google Maps lists on a vector map.
  * Pan or zoom and the list follows what is in view; hover or tap a card and the map follows the list.
  */
-export default function Explore() {
+export default function Explore({ spots: EXPLORE, initialCountry = null }: { spots: ExploreSpot[]; initialCountry?: string | null }) {
+    registerCountries(EXPLORE);
+    const byKey = useMemo(() => new Map(EXPLORE.map((s) => [keyOf(s), s])), [EXPLORE]);
+    const byKeyRef = useRef(byKey);
+    byKeyRef.current = byKey;
+    const allRef = useRef(EXPLORE);
+    allRef.current = EXPLORE;
+    const spinRef = useRef(true);
     const wrapRef = useRef<HTMLDivElement>(null);
     const mapEl = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
@@ -46,21 +52,31 @@ export default function Explore() {
     const hoverRef = useRef<string | null>(null);
 
     const [kinds, setKinds] = useState<Set<ExploreKind>>(new Set());
-    const [continent, setContinent] = useState<Continent | 'all'>('all');
-    const [country, setCountry] = useState<string | null>(null);
+    const [continent, setContinent] = useState<Continent | 'all'>(initialCountry ? continentOf(initialCountry) : 'all');
+    const [country, setCountry] = useState<string | null>(initialCountry);
+    const [activity, setActivity] = useState<string | null>(null);
     const [inView, setInView] = useState<Set<string> | null>(null);
     const [selected, setSelected] = useState<string | null>(null);
     const [hover, setHover] = useState<string | null>(null);
     const [ready, setReady] = useState(false);
     const [near, setNear] = useState(false);
 
-    const byKind = useMemo(() => (kinds.size ? EXPLORE.filter((s) => kinds.has(s.kind)) : EXPLORE), [kinds]);
+    const byKind = useMemo(
+        () => EXPLORE.filter((s) => (!kinds.size || kinds.has(s.kind)) && (!activity || s.activities?.includes(activity))),
+        [EXPLORE, kinds, activity],
+    );
+    // Activities that appear in the list, most common first, for the chips.
+    const activityCounts = useMemo(() => {
+        const m = new Map<string, number>();
+        EXPLORE.forEach((s) => s.activities?.forEach((a) => m.set(a, (m.get(a) ?? 0) + 1)));
+        return [...m].filter(([a]) => a in ACTIVITIES).sort((a, b) => b[1] - a[1]);
+    }, [EXPLORE]);
     // Counts per kind inside the picked continent or country, for the kind dropdown.
     const kindCounts = useMemo(() => {
         const c = Object.fromEntries(Object.keys(KINDS).map((k) => [k, 0])) as Record<ExploreKind, number>;
         EXPLORE.filter((s) => (continent === 'all' || continentOf(s.country) === continent) && (!country || s.country === country)).forEach((s) => { c[s.kind] += 1; });
         return c;
-    }, [continent, country]);
+    }, [EXPLORE, continent, country]);
     const spots = useMemo(
         () => byKind.filter((s) => (continent === 'all' || continentOf(s.country) === continent) && (!country || s.country === country)),
         [byKind, continent, country],
@@ -89,7 +105,7 @@ export default function Explore() {
         const b = map.getBounds();
         // Zoomed out to the whole world, everything counts as in view.
         if (map.getZoom() < 2.2) { setInView(null); return; }
-        setInView(new Set(EXPLORE.filter((s) => b.contains([s.at[1], s.at[0]])).map(keyOf)));
+        setInView(new Set(allRef.current.filter((s) => b.contains([s.at[1], s.at[0]])).map(keyOf)));
     }, []);
 
     const setPinState = useCallback((key: string | null, state: 'hover' | 'selected', on: boolean) => {
@@ -100,13 +116,13 @@ export default function Explore() {
 
     const openPopup = useCallback(async (key: string) => {
         const map = mapRef.current;
-        const s = byKey.get(key);
+        const s = byKeyRef.current.get(key);
         if (!map || !s) return;
         const { Popup } = await import('maplibre-gl');
         popupRef.current?.remove();
         popupRef.current = new Popup({ offset: 14, closeButton: false, className: 'tv-xpop', maxWidth: '260px' })
             .setLngLat([s.at[1], s.at[0]])
-            .setHTML(`<i style="--c:${KINDS[s.kind].color}">${KINDS[s.kind].label}</i><b>${esc(s.name)}</b><small>${esc(s.where)}</small>`)
+            .setHTML(`<i style="--c:${KINDS[s.kind].color}">${KINDS[s.kind].label}</i><b>${esc(s.name)}</b><small>${esc(s.where)}</small>${s.note ? `<p>${esc(s.note)}</p>` : ''}${s.activities?.length ? `<span class="tv-xpop__acts">${s.activities.map((a) => `<em>${esc(ACTIVITIES[a] ?? a)}</em>`).join('')}</span>` : ''}`)
             .addTo(map);
     }, []);
 
@@ -119,8 +135,9 @@ export default function Explore() {
 
     const select = useCallback((key: string, fly: boolean) => {
         const map = mapRef.current;
-        const s = byKey.get(key);
+        const s = byKeyRef.current.get(key);
         if (!map || !s) return;
+        spinRef.current = false;
         setSelected((prev) => { if (prev) setPinState(prev, 'selected', false); return key; });
         if (fly) map.flyTo({ center: [s.at[1], s.at[0]], zoom: Math.max(map.getZoom(), 8.5), speed: 1.6, essential: true });
         openPopup(key);
@@ -147,7 +164,9 @@ export default function Explore() {
 
             map.on('style.load', () => {
                 map.setProjection({ type: 'globe' });
-                map.addSource('spots', { type: 'geojson', data: toGeoJSON(EXPLORE), promoteId: 'key', cluster: true, clusterRadius: 38, clusterMaxZoom: 6 });
+                // A soft atmosphere around the globe.
+                map.setSky({ 'sky-color': '#bfe3ff', 'horizon-color': '#ffffff', 'fog-color': '#ffffff', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.8, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] });
+                map.addSource('spots', { type: 'geojson', data: toGeoJSON(allRef.current), promoteId: 'key', cluster: true, clusterRadius: 38, clusterMaxZoom: 6 });
                 map.addLayer({
                     id: 'clusters', type: 'circle', source: 'spots', filter: ['has', 'point_count'],
                     paint: {
@@ -176,6 +195,17 @@ export default function Explore() {
             });
 
             map.on('moveend', updateInView);
+            // Spin the globe slowly until someone touches it (and never for reduced motion).
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stop = () => { spinRef.current = false; };
+            ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach((ev) => map.on(ev as 'mousedown', stop));
+            const spin = () => {
+                if (!spinRef.current || still || map.getZoom() > 3) return;
+                const c = map.getCenter();
+                map.easeTo({ center: [c.lng + 6, c.lat], duration: 1000, easing: (t) => t });
+            };
+            map.on('moveend', spin);
+            map.once('idle', spin);
             map.on('click', 'clusters', async (e) => {
                 const f = e.features?.[0] as MapGeoJSONFeature | undefined;
                 if (!f) return;
@@ -185,6 +215,7 @@ export default function Explore() {
             map.on('click', 'pins', (e) => {
                 const key = e.features?.[0]?.properties.key as string | undefined;
                 if (!key) return;
+                spinRef.current = false;
                 select(key, false);
                 scrollCardIntoList(key);
             });
@@ -229,6 +260,7 @@ export default function Explore() {
     };
 
     const pick = (p: Pick) => {
+        spinRef.current = false;
         setContinent(p.continent);
         setCountry(p.country);
         listRef.current?.scrollTo({ top: 0 });
@@ -237,7 +269,7 @@ export default function Explore() {
 
     /** A place picked from the search: show its country and fly straight to it. */
     const pickPlace = (key: string) => {
-        const s = byKey.get(key);
+        const s = byKeyRef.current.get(key);
         if (!s) return;
         if (kinds.size && !kinds.has(s.kind)) setKinds(new Set());
         setContinent(continentOf(s.country));
@@ -279,8 +311,8 @@ export default function Explore() {
         <section className="tv-explore" aria-labelledby="tv-x-h" ref={wrapRef}>
             <header className="tv-xhead">
                 <p className="tv-eyebrow">Explore · the someday list</p>
-                <h2 id="tv-x-h"><em>{EXPLORE.length}</em> places I still want to go.</h2>
-                <p className="tv-lede">Straight from my saved lists on Google Maps: trails, beaches, whole countries and a few things I want to jump off. {countries} countries so far. Move the map and the list follows.</p>
+                <h1 id="tv-x-h"><em>{EXPLORE.length}</em> places I still want to go.</h1>
+                <p className="tv-lede">Trails, beaches, whole countries and a few things I want to jump off, across {countries} countries. Pick a country or something to do, and the globe follows.</p>
             </header>
 
             <div className="tv-xsplit">
@@ -295,6 +327,15 @@ export default function Explore() {
                             <PlacePicker spots={byKind} value={{ continent, country }} onPick={pick} onPlace={pickPlace} keyOf={keyOf} />
                             <KindPicker value={kinds} counts={kindCounts} onChange={setKinds} />
                         </div>
+                        {activityCounts.length > 0 && (
+                            <div className="tv-xacts" role="group" aria-label="Things to do">
+                                {activityCounts.map(([a, n]) => (
+                                    <button key={a} type="button" aria-pressed={activity === a} onClick={() => setActivity(activity === a ? null : a)}>
+                                        {ACTIVITIES[a]} <span>{n}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
                         <p className="tv-xlist__count" aria-live="polite">
                             <b>{shown.length}</b> {inView ? 'in this view' : shown.length === 1 ? 'place' : 'places'}
                             {country && <> in {flagOf(country)} {country}</>}
@@ -321,8 +362,13 @@ export default function Explore() {
                                                     onBlur={() => hoverCard(null)}
                                                 >
                                                     <span className="tv-xcard__emoji" title={KINDS[s.kind].label}><KindIcon kind={s.kind} size={18} /></span>
-                                                    <span className="tv-xcard__text"><b>{s.name}</b><small>{s.where}</small></span>
+                                                    <span className="tv-xcard__text">
+                                                        <b>{s.name}</b>
+                                                        <small>{s.where}</small>
+                                                        {s.activities && s.activities.length > 0 && <span className="tv-xcard__acts">{s.activities.map((a) => <em key={a}>{ACTIVITIES[a] ?? a}</em>)}</span>}
+                                                    </span>
                                                 </button>
+                                                {s.source && <a href={s.source} target="_blank" rel="noopener noreferrer" className="tv-xcard__go" aria-label={`Where ${s.name} came from`} title="From a reel">▶</a>}
                                                 <a href={mapsLink(s)} target="_blank" rel="noopener noreferrer" className="tv-xcard__go" aria-label={`Open ${s.name} in Google Maps`}>↗</a>
                                             </li>
                                         );

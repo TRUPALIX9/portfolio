@@ -7,12 +7,45 @@
 export type ExploreKind = 'hike' | 'water' | 'forest' | 'desert' | 'coast' | 'city' | 'country' | 'landmark' | 'adventure' | 'fun';
 
 export type ExploreSpot = {
+    /** Stable id (set by the store; the seed below has none). */
+    id?: string;
     name: string;
     /** Town, park or state, for the line under the name. */
     where: string;
     country: string;
     kind: ExploreKind;
     at: [number, number];
+    /** Things to do there, from ACTIVITIES ids. */
+    activities?: string[];
+    /** One line on why it's on the list. */
+    note?: string;
+    /** Where the idea came from (a reel or post URL). */
+    source?: string;
+    /** For countries not in the table below: continent and two-letter ISO code. */
+    continent?: Continent;
+    code?: string;
+};
+
+/** Things to do, for the activity filter. */
+export const ACTIVITIES: Record<string, string> = {
+    hiking: 'Hiking & trekking',
+    camping: 'Camping',
+    rafting: 'Rafting & kayaking',
+    diving: 'Scuba & snorkelling',
+    beach: 'Beaches & swimming',
+    skydiving: 'Skydiving & bungee',
+    paragliding: 'Paragliding',
+    skiing: 'Skiing & snow',
+    roadtrip: 'Road trips & drives',
+    wildlife: 'Wildlife & safari',
+    culture: 'History & culture',
+    food: 'Food & markets',
+    nightlife: 'Nightlife',
+    themepark: 'Theme parks & rides',
+    photography: 'Views & photography',
+    stargazing: 'Stargazing & northern lights',
+    cycling: 'Cycling',
+    festival: 'Festivals & events',
 };
 
 /** Kinds of place, in the order the filter lists them. Icons live in components/travel/KindIcon. */
@@ -42,6 +75,13 @@ const COUNTRY: Record<string, [string, Continent]> = {
     Tunisia: ['TN', 'Africa'], Nigeria: ['NG', 'Africa'], Kenya: ['KE', 'Africa'], Tanzania: ['TZ', 'Africa'], Egypt: ['EG', 'Africa'], Seychelles: ['SC', 'Africa'],
     Australia: ['AU', 'Oceania'],
 };
+
+/** Adds countries that spots bring with them (code + continent), so new countries get a flag and a continent. */
+export function registerCountries(spots: ExploreSpot[]) {
+    for (const s of spots) if (s.code && s.continent && !COUNTRY[s.country]) COUNTRY[s.country] = [s.code.toUpperCase(), s.continent];
+}
+
+export const knownCountry = (country: string) => country in COUNTRY;
 
 export const continentOf = (country: string): Continent => COUNTRY[country]?.[1] ?? 'Asia';
 

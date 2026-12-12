@@ -3,6 +3,7 @@ import { Caveat, Fredoka } from 'next/font/google';
 import StickerTravel from '@/components/travel/StickerTravel';
 import { TravelDataProvider } from '@/components/travel/TravelDataContext';
 import { getTravelData } from '@/utils/travel-store';
+import { getExploreSpots } from '@/utils/explore-store';
 
 // The map is edited over MCP; edits revalidate this page, and it refreshes every 5 minutes anyway.
 export const revalidate = 300;
@@ -17,11 +18,13 @@ export const metadata: Metadata = {
 };
 
 export default async function TravelPage() {
-    const data = await getTravelData();
+    const [data, spots] = await Promise.all([getTravelData(), getExploreSpots()]);
+    const someday: Record<string, number> = {};
+    spots.forEach((s) => { someday[s.country] = (someday[s.country] ?? 0) + 1; });
     return (
         <div className={`${fredoka.variable} ${caveat.variable}`}>
             <TravelDataProvider data={data}>
-                <StickerTravel />
+                <StickerTravel someday={someday} exploreTotal={spots.length} />
             </TravelDataProvider>
         </div>
     );

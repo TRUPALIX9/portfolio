@@ -4,13 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { geoGraticule, geoMercator, geoNaturalEarth1, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { NOT_A_STATE, type Country } from '@/data/travel';
-import { EXPLORE } from '@/data/explore';
+import { useRouter } from 'next/navigation';
 import { useTravelGeo, type TravelGeo } from './geo';
 import { useTravelView } from './TravelDataContext';
 import { countryFeature, land, landFit, pretty, rand, regionsOf, shapeOf } from './lab/shared';
 import TravelSuggest from './TravelSuggest';
 import Wishlist from './Wishlist';
-import Explore from './Explore';
 import './travel.css';
 
 const W = 1000;
@@ -206,9 +205,9 @@ function Atlas({ geo, mode, onPick, wide, H, px, hot, onHot }: { geo: TravelGeo;
     );
 }
 
-function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore }: {
+function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore, someday }: {
     country: Country; geo: TravelGeo; onBack: () => void; onStep: (d: number) => void;
-    hot: string | null; onHot: (name: string | null) => void; onExplore: (label: string) => void;
+    hot: string | null; onHot: (name: string | null) => void; onExplore: (label: string) => void; someday: number;
 }) {
     const { lit: LIT, ink: INK } = useTravelView();
     const all = regionsOf(geo, country.label);
@@ -218,7 +217,6 @@ function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore }: {
     const done = regionCount(country);
     const total = country.regions?.total ?? 1;
     const pct = country.regions ? Math.round((done / total) * 100) : 100;
-    const someday = EXPLORE.filter((s) => s.country === country.label).length;
     const ink = INK[country.label];
     return (
         <aside className="tv-panel" style={{ ['--ink' as string]: ink }} aria-live="polite">
@@ -286,7 +284,8 @@ function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore }: {
 
 /** The travel page: a white world map with each visited country in its own colour, a scroll-driven
  *  carousel of countries, and a country view where the visited states pop out of the map. */
-export default function StickerTravel() {
+export default function StickerTravel({ someday = {}, exploreTotal = 0 }: { someday?: Record<string, number>; exploreTotal?: number }) {
+    const router = useRouter();
     const { countries: COUNTRIES, ink: INK, totalRegions: TOTAL_REGIONS } = useTravelView();
     const geo = useTravelGeo();
     const wide = useWide();
@@ -347,11 +346,10 @@ export default function StickerTravel() {
         return () => window.removeEventListener('scroll', on);
     }, []);
 
-    /** Close the country and jump down to the someday list, filtered to it. */
+    /** Open the someday list, filtered to this country. */
     const goExplore = useCallback((label: string) => {
-        setOpen(null);
-        requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('tv-explore', { detail: { country: label } })));
-    }, []);
+        router.push(`/travel/explore?country=${encodeURIComponent(label)}`);
+    }, [router]);
 
     const mode: Mode = open ? { kind: 'country', label: open } : { kind: 'world', focus };
     const openCountry = COUNTRIES.find((c) => c.label === open);
@@ -398,11 +396,14 @@ export default function StickerTravel() {
                         </div>
                     </div>
 
-                    {openCountry && geo && <Panel key={openCountry.label} country={openCountry} geo={geo} onBack={() => setOpen(null)} onStep={step} hot={hot} onHot={setHot} onExplore={goExplore} />}
+                    {openCountry && geo && <Panel key={openCountry.label} country={openCountry} geo={geo} onBack={() => setOpen(null)} onStep={step} hot={hot} onHot={setHot} onExplore={goExplore} someday={someday[openCountry.label] ?? 0} />}
                 </div>
             </section>
 
-            <Explore />
+            <a href="/travel/explore" className="tv-xlink">
+                <span><b>Explore: {exploreTotal} places I still want to go</b><small>A globe of the someday list, with things to do in each country.</small></span>
+                <span aria-hidden="true">→</span>
+            </a>
 
             <section className="tv-end">
                 <Wishlist />

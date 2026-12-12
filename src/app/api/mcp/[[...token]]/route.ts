@@ -3,13 +3,14 @@ import { safeEqual } from '@/utils/admin';
 import { allowRequest } from '@/utils/binge';
 import { LINES_RULES } from '@/data/lines-rules';
 import { bingeModule } from '@/utils/mcp/binge';
+import { EXPLORE_RULES, exploreModule } from '@/utils/mcp/explore';
 import { linesModule } from '@/utils/mcp/lines';
 import { toolError, type ToolArgs } from '@/utils/mcp/shared';
 import { travelModule } from '@/utils/mcp/travel';
 
 /**
  * Trupal's personal portfolio MCP server (Streamable HTTP, stateless JSON responses).
- * Manages Lines, True TV (Binge) and Travel suggestions. The token is the playground KEY:
+ * Manages Lines, True TV (Binge), the Travel map and the Explore list. The token is the playground KEY:
  *   https://<site>/api/mcp/<KEY>                          (claude.ai custom connector)
  *   https://<site>/api/mcp  + Authorization: Bearer <KEY>  (Claude Code, other clients)
  */
@@ -18,16 +19,19 @@ export const dynamic = 'force-dynamic';
 
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const SERVER_INFO = { name: 'trupal-portfolio', title: 'Trupal Patel · Portfolio', version: '2.0.0' };
-const MODULES = [linesModule, bingeModule, travelModule];
+const MODULES = [linesModule, bingeModule, travelModule, exploreModule];
 const TOOLS = MODULES.flatMap((m) => m.tools);
 
 const INSTRUCTIONS = `This is Trupal Patel's personal portfolio admin (trupalpatel.com). It manages three things:
 - Lines (lines.trupalpatel.com): tools lines_guide, list_lines, propose_lines, update_line, set_line_status, delete_line.
 - True TV, the watch list (/binge): binge_* tools. Search before adding; mark progress with seasons_done or watched_up_to.
 - Travel (/travel): travel_overview, then travel_add_country / travel_update_country / travel_save_place to edit the visited map; travel_suggestions and travel_review_suggestions for visitor ideas.
+- Explore, the someday list (/travel/explore): explore_list, explore_add, explore_update, explore_remove.
 Ask before deleting or removing anything.
 
-${LINES_RULES}`;
+${LINES_RULES}
+
+${EXPLORE_RULES}`;
 
 type RpcRequest = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: Record<string, unknown> };
 
