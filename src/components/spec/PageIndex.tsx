@@ -9,6 +9,7 @@ export const SECTIONS = [
     { id: 'revisions', no: 3, label: 'Revision history' },
     { id: 'documents', no: 4, label: 'Related documents' },
     { id: 'ordering', no: 5, label: 'Ordering information' },
+    { id: 'lines', no: 6, label: 'Lines I live by' },
 ];
 
 /** Sticky contents list that highlights the section in view. */

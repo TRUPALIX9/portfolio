@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { Caveat, Fredoka } from 'next/font/google';
 import BingeButton from '@/components/binge/BingeButton';
 import { STICKER_PATHS } from '@/data/travel-stickers';
-import { COUNTRIES } from '@/data/travel';
-import { INK } from '@/components/travel/lab/shared';
-import { TOTAL_REGIONS } from '@/components/travel/geo';
+import { totalRegions } from '@/data/travel';
+import { getTravelData } from '@/utils/travel-store';
+import { getAboutData } from '@/utils/about-store';
+import { INK } from '@/components/travel/shared';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['500', '600'], variable: '--rd-round', display: 'swap' });
 const hand = Caveat({ subsets: ['latin'], weight: ['600'], variable: '--rd-hand', display: 'swap' });
@@ -20,33 +21,59 @@ const STICKERS: [string, number, number, number, number][] = [
 ];
 
 /** Related documents: each card dressed in the look of the page it opens. */
-export default function RelatedDocs() {
+export default async function RelatedDocs() {
+    const [{ countries }, about] = await Promise.all([getTravelData(), getAboutData()]);
+    const done = about.adventures.filter((a) => a.status === 'done').length;
+    const next = about.adventures.find((a) => a.status === 'planned');
+    const played = about.games.filter((g) => !g.pending).length;
+    const ticks: [boolean, string][] = [
+        [true, `${done} adventures done`],
+        [true, `${about.sports.length} sports, ${played} video games`],
+        [false, next ? `${next.activity}, next` : 'Something new'],
+    ];
     return (
         <div className={`rd ${round.variable} ${hand.variable}`}>
-            {/* About: cream paper, a polaroid, round type */}
+            {/* About: a page from the notepad, with a taped polaroid and red-ink ticks */}
             <Link href="/about" className="rd-card rd-about">
                 <span className="rd-no">DOC-01 · PERSONAL</span>
                 <div className="rd-about__polaroid">
                     <div className="rd-about__img"><Image src="/social.jpeg" alt="" fill sizes="96px" style={{ objectFit: 'cover', objectPosition: '50% 44%' }} /></div>
                     <span>me ✌</span>
                 </div>
-                <h3>Hi, I’m <em>Trupal.</em></h3>
-                <p>Adventures, sports and what I think, away from the datasheet.</p>
-                <span className="rd-go">Say hi →</span>
+                <h3>Hi, I’m Trupal.</h3>
+                <ul className="rd-about__list">
+                    {ticks.map(([ok, label]) => (
+                        <li key={label}>
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                                <path className="rd-about__box" d="M4.5 5.2c6-.6 12.6-.9 19-.3.5 6 .7 12.2.2 18.4-6.3.6-12.7.5-19 .1-.4-6-.6-12.1-.2-18.2Z" />
+                                {ok && <path className="rd-about__tick" d="M7 14.5c2 1.6 3.6 3.6 5 6 3.1-6.4 7.6-11.8 13.5-16" />}
+                            </svg>
+                            <span>{label}</span>
+                        </li>
+                    ))}
+                </ul>
+                <span className="rd-go">Read my notepad →</span>
             </Link>
 
-            {/* Binge: the dark TV screen */}
+            {/* Binge: a little CRT set on legs */}
             <div className="rd-card rd-binge">
                 <span className="rd-no">DOC-02 · WATCH LOG</span>
-                <div className="rd-binge__screen" aria-hidden="true">
-                    <span className="rd-binge__scan" />
-                    <span className="rd-binge__live"><i />Now playing</span>
-                    <span className="rd-binge__ch">CH 02</span>
-                    <b>BINGE</b>
-                    <small>season by season</small>
-                    <span className="rd-binge__bar"><i /></span>
+                <div className="rd-tv" aria-hidden="true">
+                    <span className="rd-tv__ant rd-tv__ant--l" /><span className="rd-tv__ant rd-tv__ant--r" />
+                    <div className="rd-tv__body">
+                        <div className="rd-tv__screen">
+                            <span className="rd-binge__scan" />
+                            <span className="rd-binge__live"><i />On air</span>
+                            <span className="rd-binge__ch">CH 02</span>
+                            <b>BINGE</b>
+                            <small>Now playing · {about.profile.marvelHero}</small>
+                            <span className="rd-binge__bar"><i /></span>
+                        </div>
+                        <div className="rd-tv__panel"><i /><i /><span /><span /><span /></div>
+                    </div>
+                    <span className="rd-tv__leg rd-tv__leg--l" /><span className="rd-tv__leg rd-tv__leg--r" />
                 </div>
-                <p>Series and films I’ve watched, with a Marvel timeline. Suggestions welcome.</p>
+                <p>Series and films I’ve watched, season by season, plus a Marvel timeline. Suggestions welcome.</p>
                 <BingeButton />
             </div>
 
@@ -66,7 +93,7 @@ export default function RelatedDocs() {
                         </g>
                     ))}
                 </svg>
-                <h3>{COUNTRIES.length} countries, {TOTAL_REGIONS} regions</h3>
+                <h3>{countries.length} countries, {totalRegions(countries)} regions</h3>
                 <p>A sticker map of where I’ve been. Tell me where to go next.</p>
                 <span className="rd-go">Open the map →</span>
             </Link>

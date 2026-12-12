@@ -14,7 +14,14 @@ export type Country = {
     regions?: { noun: string; total: number; visited: string[] };
     /** Cities visited, when Trupal has named them. */
     cities?: string[];
+    /** Sticker colour; the classic five have theirs in components/travel/shared.ts. */
+    color?: string;
 };
+
+export type Home = { name: string; coords: [number, number] };
+export type Place = { name: string; country: string; coords: [number, number]; note?: string };
+/** The whole travel map. Lives in MongoDB (utils/travel-store.ts); this file is the seed and the fallback. */
+export type TravelData = { countries: Country[]; homes: Home[]; places: Place[] };
 
 export const COUNTRIES: Country[] = [
     {
@@ -71,7 +78,7 @@ export const US = COUNTRIES.find((c) => c.name === 'United States of America')!;
 export const US_STATES_VISITED = US.regions!.visited.filter((s) => !NOT_A_STATE.includes(s));
 
 /** Home bases the flight arcs start from. [longitude, latitude]. */
-export const HOMES: { name: string; coords: [number, number] }[] = [
+export const HOMES: Home[] = [
     { name: 'Ahmedabad', coords: [72.57, 23.02] },
     { name: 'Georgia', coords: [-83.64, 32.68] },
 ];
@@ -80,7 +87,7 @@ export const HOMES: { name: string; coords: [number, number] }[] = [
  * Named places Trupal has mentioned: cities, treks and parks. [longitude, latitude].
  * State-level visits without a named place use the region on the map instead.
  */
-export const PLACES: { name: string; country: string; coords: [number, number]; note?: string }[] = [
+export const PLACES: Place[] = [
     { name: 'Ahmedabad', country: 'India', coords: [72.57, 23.02], note: 'Hometown' },
     { name: 'Rishikesh', country: 'India', coords: [78.27, 30.09], note: 'River rafting · Mar 2024' },
     { name: 'Kedarkantha', country: 'India', coords: [78.18, 31.02], note: 'Backpacking trek' },
@@ -100,3 +107,7 @@ export const PLACES: { name: string; country: string; coords: [number, number]; 
     { name: 'Adelaide', country: 'Australia', coords: [138.6, -34.93] },
     { name: 'Canberra', country: 'Australia', coords: [149.13, -35.28] },
 ];
+
+export const TRAVEL_SEED: TravelData = { countries: COUNTRIES, homes: HOMES, places: PLACES };
+
+export const totalRegions = (countries: Country[]) => countries.reduce((n, c) => n + (c.regions?.visited.length ?? 0), 0);

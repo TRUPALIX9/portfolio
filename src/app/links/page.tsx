@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Award, FileText, FolderGit2, Globe, MessageCircleHeart, Plane, Tv, User } from 'lucide-react';
+import { ArrowUpRight, Award, Feather, FileText, FolderGit2, Globe, MessageCircleHeart, Plane, Tv, User } from 'lucide-react';
 import { LinkedinIcon, socialLinks } from '@/data/site-config';
 import { SITE_URL, subdomainUrl } from '@/data/site';
 import { STUDIO, STUDIO_TREE } from '@/data/studio';
@@ -27,6 +27,7 @@ const GROUPS: { name: string; rows: Row[] }[] = [
             { href: subdomainUrl('me'), title: 'me.trupalpatel.com', sub: 'About me: adventures, sports and what I think', icon: <User size={20} />, tint: '#ff6b35' },
             { href: subdomainUrl('binge'), title: 'binge.trupalpatel.com', sub: 'What I’m watching, season by season', icon: <Tv size={20} />, tint: '#ffb547' },
             { href: subdomainUrl('social'), title: 'social.trupalpatel.com', sub: 'Every way to say hi, on one map', icon: <MessageCircleHeart size={20} />, tint: '#e1306c' },
+            { href: subdomainUrl('lines'), title: 'lines.trupalpatel.com', sub: 'Lines I write, in Hindi, English and Gujarati', icon: <Feather size={20} />, tint: '#7b4bb7' },
             { href: subdomainUrl('travel'), title: 'travel.trupalpatel.com', sub: 'A sticker map of where I’ve been', icon: <Plane size={20} />, tint: '#3a86ff' },
             { href: SITE_URL, title: 'trupalpatel.com', sub: 'The portfolio: system map, experience, contact', icon: <Globe size={20} />, tint: '#1a1a1a' },
         ],

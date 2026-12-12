@@ -1,0 +1,72 @@
+/* lines.trupalpatel.com: three notebooks (Hindi, English, Gujarati) on the spec-sheet paper. Every class is sh-. */
+.sh { max-width: 760px; margin: 0 auto; padding: 3rem 1.1rem 4.5rem; }
+
+.sh-head { text-align: center; display: grid; justify-items: center; gap: 0.5rem; margin-bottom: 2rem; }
+.sh-kicker { font-family: var(--sp-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-ink-3); }
+.sh-lede { max-width: 34rem; color: var(--sp-ink-2); font-size: 0.98rem; }
+
+/* Script faces follow lang wherever it appears. */
+.sh [lang='hi'] { font-family: var(--sh-deva), 'Noto Serif Devanagari', serif; }
+.sh [lang='gu'] { font-family: var(--sh-guj), 'Noto Serif Gujarati', serif; }
+.sh [lang='en'] { font-family: inherit; }
+
+.sh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The three titles are the language tabs. */
+.sh-tabs { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0.2rem clamp(0.6rem, 3vw, 1.8rem); margin: 0.2rem 0 0.4rem; }
+.sh-tab { display: grid; justify-items: center; gap: 0.15rem; padding: 0.2rem 0.4rem 0.45rem; color: var(--sp-ink-3); border-bottom: 3px solid transparent; cursor: pointer; transition: color 160ms, border-color 160ms, opacity 160ms; opacity: 0.55; }
+.sh-tab:hover { color: var(--sp-ink); opacity: 0.85; }
+.sh-tab[aria-selected='true'] { color: var(--sp-ink); opacity: 1; border-bottom-color: var(--sp-accent); }
+.sh-tab__title { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.2; }
+.sh-tab--en .sh-tab__title { font-family: var(--font-body), Georgia, serif; font-style: italic; }
+.sh-tab__sub { font-size: 0.78rem; color: var(--sp-ink-3); }
+.sh-tab__sub[lang='en'] { font-family: var(--sp-mono); }
+.sh-tab:focus-visible { outline: 2px solid var(--sp-accent); outline-offset: 3px; }
+
+.sh-controls { display: grid; justify-items: center; gap: 0.8rem; min-height: 1.2rem; margin-bottom: 1.4rem; }
+.sh-themes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sh-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; font-size: 0.9rem; background: var(--sp-card); border: 1px solid var(--sp-rule-2); color: var(--sp-ink-2); cursor: pointer; transition: border-color 140ms, background 140ms, color 140ms; }
+.sh-chip span { font-family: var(--sp-mono); font-size: 0.66rem; color: var(--sp-ink-3); }
+.sh-chip:hover { border-color: var(--sp-ink); color: var(--sp-ink); }
+.sh-chip[aria-pressed='true'] { background: var(--sp-ink); border-color: var(--sp-ink); color: var(--sp-paper); }
+.sh-chip[aria-pressed='true'] span { color: var(--sp-paper); opacity: 0.7; }
+.sh-chip:focus-visible, .sh-theme:focus-visible { outline: 2px solid var(--sp-accent); outline-offset: 2px; }
+.sh-roman-toggle { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--sp-mono); font-size: 0.75rem; color: var(--sp-ink-3); cursor: pointer; }
+.sh-roman-toggle input { accent-color: var(--sp-accent); }
+
+.sh-panel--en 
+.sh-list { display: grid; gap: 18px; padding: 0; }
+.sh-card { list-style: none; background: var(--sp-card); border: 1px solid var(--sp-ink); box-shadow: 5px 5px 0 var(--sp-accent-soft); animation: sp-rise 460ms cubic-bezier(.2, 1, .3, 1) both; animation-delay: var(--d); transition: box-shadow 180ms, transform 180ms; }
+.sh-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--sp-accent); }
+.sh-card__meta { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--sp-rule); font-family: var(--sp-mono) !important; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-ink-3); }
+.sh-num { color: var(--sp-accent); font-weight: 600; }
+.sh-theme { padding: 0.05rem 0.45rem; border: 1px solid var(--sp-rule); background: none; color: inherit; cursor: pointer; letter-spacing: 0; text-transform: none; font-size: 0.82rem; }
+.sh-theme:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
+.sh-date { margin-left: auto; }
+
+.sh-verse { margin: 0; padding: 1.8rem 1.5rem 1.9rem; text-align: center; font-size: clamp(1.2rem, 3.2vw, 1.5rem); line-height: 1.8; color: var(--sp-ink); }
+.sh-verse p + p { margin-top: 0.2rem; }
+.sh-panel--en .sh-verse { font-family: var(--font-body), Georgia, serif; font-style: italic; line-height: 1.6; }
+.sh-author { margin: -0.9rem 0 1.4rem; padding: 0 1.5rem; text-align: right; font-size: 0.95rem; color: var(--sp-ink-2); }
+.sh-author a { text-decoration: underline; text-decoration-color: var(--sp-rule-2); text-underline-offset: 3px; }
+.sh-author a:hover { color: var(--sp-accent); text-decoration-color: var(--sp-accent); }
+.sh-roman { display: grid; gap: 0.1rem; padding: 0 1.5rem 1.4rem; text-align: center; font-family: var(--sp-mono) !important; font-size: 0.76rem; line-height: 1.55; color: var(--sp-ink-3); }
+
+.sh-poets { margin-top: 2.8rem; }
+.sh-poets h2 { display: flex; align-items: center; gap: 0.7rem; font-size: 1.05rem; font-weight: 400; color: var(--sp-ink-2); margin-bottom: 0.8rem; }
+.sh-poets h2::after { content: ''; flex: 1; border-top: 1px solid var(--sp-rule); }
+.sh-poets ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 0; }
+.sh-poets li { list-style: none; }
+.sh-poet { display: grid; align-content: start; gap: 0.25rem; height: 100%; padding: 0.9rem 1rem; background: var(--sp-card); border: 1px solid var(--sp-ink); color: var(--sp-ink); transition: transform 160ms, box-shadow 160ms; }
+.sh-poet b { font-size: 1.3rem; font-weight: 600; }
+.sh-poets__name { font-family: var(--sp-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-accent); }
+.sh-poet__books { margin-top: 0.4rem; font-size: 0.82rem; color: var(--sp-ink-2); }
+.sh-poet__books > span:first-child { display: block; font-family: var(--sp-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-ink-3); }
+.sh-poet__links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.6rem; padding: 0; }
+.sh-poet__links a { display: inline-block; padding: 0.25rem 0.55rem; border: 1px solid var(--sp-rule-2); font-size: 0.78rem; color: var(--sp-ink); transition: border-color 140ms, color 140ms; }
+.sh-poet__links a:hover, .sh-poet__books a:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
+.sh-poet__books a { text-decoration: underline; text-decoration-color: var(--sp-rule-2); text-underline-offset: 3px; }
+.sh-poet small { font-size: 0.85rem; color: var(--sp-ink-3); line-height: 1.45; }
+.sh-empty { text-align: center; font-family: var(--sp-mono); font-size: 0.8rem; color: var(--sp-ink-3); }
+
+@media (prefers-reduced-motion: reduce) { .sh-card { animation: none; } .sh-card:hover { transform: none; } }

@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
     const host = request.headers.get('host') ?? '';
     const { pathname, search } = request.nextUrl;
 
-    // me. / binge. / travel. / link. serve one page each at their root (works on *.localhost too).
+    // me. / binge. / travel. / link. / social. / lines. serve one page each at their root (works on *.localhost too).
     const sub = host.split('.')[0] as Subdomain;
     if (sub in SUBDOMAINS && host.split('.').length > 1) {
         const page = SUBDOMAINS[sub].path;

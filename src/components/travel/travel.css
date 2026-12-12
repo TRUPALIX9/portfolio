@@ -284,3 +284,25 @@ html:has(.tv), html:has(.tv) body { background: #fff; }
 .tv-panel__explore:hover { background: var(--ink); }
 .tv-panel__explore:hover span { transform: translateX(3px); }
 .tv-pop[data-hot='true'] .tv-pop__fill { stroke-width: 3.4px; filter: brightness(1.05); }
+
+/* Explore as its own page (/travel/explore) */
+.tv-xpage { min-height: 100vh; background: #fff; }
+.tv-xpage .tv-explore { padding-top: clamp(84px, 12vh, 120px); }
+.tv-xpage__nav { position: fixed; top: 14px; left: 14px; right: 14px; z-index: 20; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
+.tv-xpage__nav a { pointer-events: auto; padding: 8px 14px; border-radius: 999px; background: #fff; color: #1d1d1d; font-weight: 600; font-size: 0.9rem; text-decoration: none; box-shadow: 0 4px 16px -8px rgb(20 40 80 / 0.4); }
+.tv-xpage__nav a:hover { background: #1d1d1d; color: #fff; }
+.tv-xhead h1 { margin: 0.2em 0 0.3em; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; }
+.tv-xacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tv-xacts button { padding: 6px 11px; border-radius: 999px; border: 1px solid #dfe3ea; background: #fff; font: inherit; font-size: 0.8rem; font-weight: 600; color: #333; cursor: pointer; }
+.tv-xacts button span { margin-left: 4px; color: #8a93a3; font-weight: 500; }
+.tv-xacts button[aria-pressed='true'] { background: #1d1d1d; border-color: #1d1d1d; color: #fff; }
+.tv-xacts button[aria-pressed='true'] span { color: #cfd5df; }
+.tv-xcard__acts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tv-xcard__acts em, .tv-xpop__acts em { font-style: normal; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #f1f4f8; color: #4a5568; }
+.tv-xpop__acts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tv-xpop p { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.4; }
+.tv-xlink { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: clamp(40px, 8vh, 80px) auto; max-width: 980px; padding: 22px 26px; border-radius: 22px; background: #1d1d1d; color: #fff; text-decoration: none; }
+.tv-xlink b { display: block; font-size: clamp(1.3rem, 3vw, 1.9rem); }
+.tv-xlink small { color: #c9ced8; }
+.tv-xlink span:last-child { font-size: 1.6rem; }
+.tv-xlink:hover { background: #ff6b35; }

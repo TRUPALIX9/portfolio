@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { geoGraticule, geoMercator, geoNaturalEarth1, geoPath, type GeoPermissibleObjects } from 'd3-geo';
-import { COUNTRIES, NOT_A_STATE, type Country } from '@/data/travel';
-import { EXPLORE } from '@/data/explore';
-import { TOTAL_REGIONS, useTravelGeo, type TravelGeo } from './geo';
-import { INK, LIT, countryFeature, land, landFit, pretty, rand, regionsOf, shapeOf } from './lab/shared';
+import { NOT_A_STATE, type Country } from '@/data/travel';
+import { useRouter } from 'next/navigation';
+import { useTravelGeo, type TravelGeo } from './geo';
+import { useTravelView } from './TravelDataContext';
+import { countryFeature, land, landFit, pretty, rand, regionsOf, shapeOf } from './shared';
 import TravelSuggest from './TravelSuggest';
 import Wishlist from './Wishlist';
-import Explore from './Explore';
 import './travel.css';
 
 const W = 1000;
@@ -59,6 +59,7 @@ function useWide() {
 type Mode = { kind: 'world'; focus: number } | { kind: 'country'; label: string };
 
 function Atlas({ geo, mode, onPick, wide, H, px, hot, onHot }: { geo: TravelGeo; mode: Mode; onPick: (label: string) => void; wide: boolean; H: number; px: number; hot: string | null; onHot: (name: string | null) => void }) {
+    const { countries: COUNTRIES, lit: LIT, ink: INK } = useTravelView();
     // On wide screens leave the bottom for the carousel; on narrow ones, centre the world in the band above it.
     const proj = useMemo(() => geoNaturalEarth1().fitExtent(wide ? [[W * 0.24, 28], [W - 8, H * 0.75]] : [[16, H * 0.24], [W - 16, H * 0.66]], landFit(geo)), [geo, H, wide]);
     const path = useMemo(() => geoPath(proj), [proj]);
@@ -75,7 +76,7 @@ function Atlas({ geo, mode, onPick, wide, H, px, hot, onHot }: { geo: TravelGeo;
 
     const view = useMemo(() => {
         if (!country) return { k: 1, tx: 0, ty: 0 };
-        const target = shapeOf(geo, country.label)!;
+        const target = shapeOf(geo, country.label, COUNTRIES)!;
         let [[x0, y0], [x1, y1]] = path.bounds(target);
         const min = W * 0.08;
         if (x1 - x0 < min) { const m = (x0 + x1) / 2; x0 = m - min / 2; x1 = m + min / 2; }
@@ -85,10 +86,10 @@ function Atlas({ geo, mode, onPick, wide, H, px, hot, onHot }: { geo: TravelGeo;
         const cx = wide ? W * 0.32 : W / 2, cy = wide ? H / 2 : H * 0.3;
         const k = Math.min(12, Math.min(areaW / (x1 - x0), areaH / (y1 - y0)));
         return { k, tx: cx - k * (x0 + x1) / 2, ty: cy - k * (y0 + y1) / 2 };
-    }, [country, geo, path, wide, H]);
+    }, [country, geo, path, wide, H, COUNTRIES]);
 
     const regions = useMemo(() => (country ? regionsOf(geo, country.label) : []), [country, geo]);
-    const center = useMemo(() => (country ? path.centroid(shapeOf(geo, country.label)!) : [0, 0]), [country, geo, path]);
+    const center = useMemo(() => (country ? path.centroid(shapeOf(geo, country.label, COUNTRIES)!) : [0, 0]), [country, geo, path, COUNTRIES]);
     const visited = regions.filter((r) => LIT.has(r.properties.name));
     const s = px / view.k; // one screen pixel, in map units at this zoom
 
@@ -141,7 +142,7 @@ function Atlas({ geo, mode, onPick, wide, H, px, hot, onHot }: { geo: TravelGeo;
                     })}
                 </g>
                 {!country && visitedCountries.map((c) => {
-                    const shape = shapeOf(geo, c.label);
+                    const shape = shapeOf(geo, c.label, COUNTRIES);
                     if (!shape) return null;
                     const [x, y] = path.centroid(shape);
                     const nudge = c.label === 'Nepal' ? -18 * s : c.label === 'Canada' ? 14 * s : 0;
@@ -204,10 +205,11 @@ function Atlas({ geo, mode, onPick, wide, H, px, hot, onHot }: { geo: TravelGeo;
     );
 }
 
-function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore }: {
+function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore, someday }: {
     country: Country; geo: TravelGeo; onBack: () => void; onStep: (d: number) => void;
-    hot: string | null; onHot: (name: string | null) => void; onExplore: (label: string) => void;
+    hot: string | null; onHot: (name: string | null) => void; onExplore: (label: string) => void; someday: number;
 }) {
+    const { lit: LIT, ink: INK } = useTravelView();
     const all = regionsOf(geo, country.label);
     const visited = all.filter((r) => LIT.has(r.properties.name));
     const togo = all.filter((r) => !LIT.has(r.properties.name) && !NOT_A_STATE.includes(r.properties.name) && !TERRITORIES.includes(r.properties.name)).map((r) => pretty(r.properties.name)).sort();
@@ -215,7 +217,6 @@ function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore }: {
     const done = regionCount(country);
     const total = country.regions?.total ?? 1;
     const pct = country.regions ? Math.round((done / total) * 100) : 100;
-    const someday = EXPLORE.filter((s) => s.country === country.label).length;
     const ink = INK[country.label];
     return (
         <aside className="tv-panel" style={{ ['--ink' as string]: ink }} aria-live="polite">
@@ -283,7 +284,9 @@ function Panel({ country, geo, onBack, onStep, hot, onHot, onExplore }: {
 
 /** The travel page: a white world map with each visited country in its own colour, a scroll-driven
  *  carousel of countries, and a country view where the visited states pop out of the map. */
-export default function StickerTravel() {
+export default function StickerTravel({ someday = {}, exploreTotal = 0 }: { someday?: Record<string, number>; exploreTotal?: number }) {
+    const router = useRouter();
+    const { countries: COUNTRIES, ink: INK, totalRegions: TOTAL_REGIONS } = useTravelView();
     const geo = useTravelGeo();
     const wide = useWide();
     const mapRef = useRef<HTMLDivElement>(null);
@@ -332,7 +335,7 @@ export default function StickerTravel() {
             const i = COUNTRIES.findIndex((c) => c.label === cur);
             return COUNTRIES[(i + d + n) % n].label;
         });
-    }, [n]);
+    }, [n, COUNTRIES]);
 
     // Once the map has scrolled away, the floating header gets a solid strip so it doesn't sit on top of the list.
     const [solid, setSolid] = useState(false);
@@ -343,11 +346,10 @@ export default function StickerTravel() {
         return () => window.removeEventListener('scroll', on);
     }, []);
 
-    /** Close the country and jump down to the someday list, filtered to it. */
+    /** Open the someday list, filtered to this country. */
     const goExplore = useCallback((label: string) => {
-        setOpen(null);
-        requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('tv-explore', { detail: { country: label } })));
-    }, []);
+        router.push(`/travel/explore?country=${encodeURIComponent(label)}`);
+    }, [router]);
 
     const mode: Mode = open ? { kind: 'country', label: open } : { kind: 'world', focus };
     const openCountry = COUNTRIES.find((c) => c.label === open);
@@ -372,7 +374,7 @@ export default function StickerTravel() {
                     <div className="tv-carousel" data-hide={String(!!open)} aria-label="Countries">
                         <div className="tv-track" ref={trackRef} onScroll={onTrackScroll}>
                             {COUNTRIES.map((c, i) => {
-                                const shape = geo ? shapeOf(geo, c.label) : undefined;
+                                const shape = geo ? shapeOf(geo, c.label, COUNTRIES) : undefined;
                                 return (
                                     <button
                                         key={c.name}
@@ -394,11 +396,14 @@ export default function StickerTravel() {
                         </div>
                     </div>
 
-                    {openCountry && geo && <Panel key={openCountry.label} country={openCountry} geo={geo} onBack={() => setOpen(null)} onStep={step} hot={hot} onHot={setHot} onExplore={goExplore} />}
+                    {openCountry && geo && <Panel key={openCountry.label} country={openCountry} geo={geo} onBack={() => setOpen(null)} onStep={step} hot={hot} onHot={setHot} onExplore={goExplore} someday={someday[openCountry.label] ?? 0} />}
                 </div>
             </section>
 
-            <Explore />
+            <a href="/travel/explore" className="tv-xlink">
+                <span><b>Explore: {exploreTotal} places I still want to go</b><small>A globe of the someday list, with things to do in each country.</small></span>
+                <span aria-hidden="true">→</span>
+            </a>
 
             <section className="tv-end">
                 <Wishlist />

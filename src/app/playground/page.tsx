@@ -7,6 +7,7 @@ import { AcquisitionTab, ActivityTab, ContentTab, IntentTab, OverviewTab, PageVi
 import { DataTab } from "@/components/admin/playground/DataTab";
 import { InboxTab } from "@/components/admin/playground/InboxTab";
 import { BingeTab } from "@/components/admin/playground/BingeTab";
+import { LinesTab } from "@/components/admin/playground/LinesTab";
 import { ReviewTab } from "@/components/admin/playground/ReviewTab";
 import { VisitorsTab } from "@/components/admin/playground/VisitorsTab";
 import {
@@ -33,6 +34,7 @@ const TABS = [
     { id: "intent", group: "Analytics", label: "Intent", question: "Who is interested? The path from visit to message, and the most promising visits.", filters: true },
     { id: "inbox", group: "Review", label: "Inbox", question: "Messages sent through the contact form.", filters: false },
     { id: "binge", group: "Manage", label: "Binge", question: "What you have watched: search series and films, tick seasons and episodes, star recommendations, and read visitor suggestions.", filters: false },
+    { id: "lines", group: "Manage", label: "Lines", question: "Your Hindi, English and Gujarati notebooks: review drafts Claude proposed from reels, edit, reorder and publish, and get the MCP connector URL.", filters: false },
     { id: "settings", group: "Manage", label: "Settings", question: "Keep your own devices out of the numbers, block bots, share tagged links, and reset data.", filters: false },
 ] as const;
 
@@ -264,6 +266,7 @@ export default function Playground() {
                 {tab === "visitors" && <VisitorsTab {...tabProps} selectedVisitor={selectedVisitor} setSelectedVisitor={setSelectedVisitor} />}
                 {tab === "inbox" && <InboxTab refreshKey={refreshKey} onUnauthorized={handleUnauthorized} />}
                 {tab === "binge" && <BingeTab refreshKey={refreshKey} onUnauthorized={handleUnauthorized} />}
+                {tab === "lines" && <LinesTab refreshKey={refreshKey} onUnauthorized={handleUnauthorized} />}
                 {tab === "settings" && (
                     <DataTab
                         refreshKey={refreshKey}

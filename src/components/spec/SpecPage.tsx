@@ -8,6 +8,7 @@ import ContactForm from './ContactForm';
 import { PageIndex, ScrollRuler } from './PageIndex';
 import SystemMap from './SystemMap';
 import RelatedDocs from './RelatedDocs';
+import HomeLines from './HomeLines';
 import Platforms from './Platforms';
 import CareerTiming from './CareerTiming';
 import Education from './Education';
@@ -112,6 +113,12 @@ export default function SpecPage() {
                             </div>
                             <ContactForm />
                         </div>
+                    </section>
+
+                    {/* 6 · Lines: a sign-off from the poetry notebooks */}
+                    <section id="lines" data-track-section="lines" className="sp-section">
+                        <SectionHead no={6} title="Lines I live by" page="p. 6" />
+                        <HomeLines />
                     </section>
                 </main>
             </div>
