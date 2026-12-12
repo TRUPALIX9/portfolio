@@ -3,8 +3,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Caveat, Fredoka } from 'next/font/google';
 import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, Moon, Mountain, Plane } from 'lucide-react';
-import { ADVENTURES, ADVENTURE_CATEGORIES } from '@/data/adventures';
-import { GAMES, SPORTS, type Game } from '@/data/sports';
+import { ADVENTURE_CATEGORIES } from '@/data/adventures';
+import type { Game } from '@/data/sports';
+import { getAboutData, type Profile } from '@/utils/about-store';
 import SportIcon from '@/components/spec/SportIcon';
 import { getTravelData } from '@/utils/travel-store';
 import './about.css';
@@ -18,20 +19,14 @@ export const metadata: Metadata = {
     alternates: { canonical: '/about' },
 };
 
-const PLAYED = GAMES.filter((g) => !g.pending);
-const PENDING = GAMES.filter((g) => g.pending);
-
-const DONE = ADVENTURES.filter((a) => a.status === 'done');
-const PLANNED = ADVENTURES.filter((a) => a.status === 'planned');
-
 /** Quick facts about me, each one a doorway into the page. */
-const facts = (countries: number) => [
-    { icon: <MapPin size={18} aria-hidden="true" />, label: 'Lives in', value: 'Georgia, USA' },
-    { icon: <House size={18} aria-hidden="true" />, label: 'Grew up in', value: 'Ahmedabad, India' },
-    { icon: <Mountain size={18} aria-hidden="true" />, label: 'Adventures', value: `${DONE.length} done, ${PLANNED.length} next`, href: '#adventures' },
+const facts = (p: Profile, countries: number, done: number, planned: number) => [
+    { icon: <MapPin size={18} aria-hidden="true" />, label: 'Lives in', value: p.livesIn },
+    { icon: <House size={18} aria-hidden="true" />, label: 'Grew up in', value: p.grewUp },
+    { icon: <Mountain size={18} aria-hidden="true" />, label: 'Adventures', value: `${done} done, ${planned} next`, href: '#adventures' },
     { icon: <Plane size={18} aria-hidden="true" />, label: 'Travel', value: `${countries} countries`, href: '/travel' },
-    { icon: <Clapperboard size={18} aria-hidden="true" />, label: 'Watches', value: 'Way too many series', href: '/binge' },
-    { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: 'Moon Knight', href: '/binge?mode=marvel' },
+    { icon: <Clapperboard size={18} aria-hidden="true" />, label: 'Watches', value: p.watches, href: '/binge' },
+    { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: p.marvelHero, href: '/binge?mode=marvel' },
 ];
 
 function Head({ no, title, kicker }: { no: number; title: string; kicker?: string }) {
@@ -98,8 +93,13 @@ const NOTE_TINTS = ['#fff3a3', '#ffd6e4', '#cfeaff', '#d8f5c9', '#ffe2bf', '#e6d
 export const revalidate = 300;
 
 export default async function AboutPage() {
-    const { countries } = await getTravelData();
-    const FACTS = facts(countries.length);
+    const [{ countries }, about] = await Promise.all([getTravelData(), getAboutData()]);
+    const { sports: SPORTS, games: GAMES, adventures: ADVENTURES } = about;
+    const PLAYED = GAMES.filter((g) => !g.pending);
+    const PENDING = GAMES.filter((g) => g.pending);
+    const DONE = ADVENTURES.filter((a) => a.status === 'done');
+    const PLANNED = ADVENTURES.filter((a) => a.status === 'planned');
+    const FACTS = facts(about.profile, countries.length, DONE.length, PLANNED.length);
     return (
         <div className={`sp-page ab ${round.variable} ${hand.variable}`}>
             <div className="sp-about">

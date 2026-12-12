@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { safeEqual } from '@/utils/admin';
 import { allowRequest } from '@/utils/binge';
 import { LINES_RULES } from '@/data/lines-rules';
+import { ABOUT_RULES, aboutModule } from '@/utils/mcp/about';
 import { bingeModule } from '@/utils/mcp/binge';
 import { EXPLORE_RULES, exploreModule } from '@/utils/mcp/explore';
 import { linesModule } from '@/utils/mcp/lines';
@@ -19,19 +20,22 @@ export const dynamic = 'force-dynamic';
 
 const SUPPORTED_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const SERVER_INFO = { name: 'trupal-portfolio', title: 'Trupal Patel · Portfolio', version: '2.0.0' };
-const MODULES = [linesModule, bingeModule, travelModule, exploreModule];
+const MODULES = [linesModule, bingeModule, travelModule, exploreModule, aboutModule];
 const TOOLS = MODULES.flatMap((m) => m.tools);
 
-const INSTRUCTIONS = `This is Trupal Patel's personal portfolio admin (trupalpatel.com). It manages three things:
+const INSTRUCTIONS = `This is Trupal Patel's personal portfolio admin (trupalpatel.com). It manages:
 - Lines (lines.trupalpatel.com): tools lines_guide, list_lines, propose_lines, update_line, set_line_status, delete_line.
 - True TV, the watch list (/binge): binge_* tools. Search before adding; mark progress with seasons_done or watched_up_to.
 - Travel (/travel): travel_overview, then travel_add_country / travel_update_country / travel_save_place to edit the visited map; travel_suggestions and travel_review_suggestions for visitor ideas.
 - Explore, the someday list (/travel/explore): explore_list, explore_add, explore_update, explore_remove.
+- About (/about): about_overview, then about_save_game / about_save_sport / about_save_adventure / about_set_profile (and the remove tools).
 Ask before deleting or removing anything.
 
 ${LINES_RULES}
 
-${EXPLORE_RULES}`;
+${EXPLORE_RULES}
+
+${ABOUT_RULES}`;
 
 type RpcRequest = { jsonrpc: '2.0'; id?: string | number | null; method: string; params?: Record<string, unknown> };
 
