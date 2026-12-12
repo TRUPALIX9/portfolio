@@ -1,12 +1,9 @@
 import { ObjectId } from 'mongodb';
-import { COUNTRIES, HOMES, PLACES } from '@/data/travel';
 import { bingeDb } from '@/utils/binge';
-import { ids, text, toolError, type McpModule } from './shared';
+import { REGION_COUNTRIES, addCountry, editTravel, getTravelData, removeCountry, removePlace, savePlace, updateCountry } from '@/utils/travel-store';
+import { ids, text, toolError, type McpModule, type ToolArgs } from './shared';
 
-/**
- * Travel (/travel). Visitor suggestions live in MongoDB and are fully managed here.
- * The visited map (countries, regions, places) is code in src/data/travel.ts, so this module reads it only.
- */
+/** Travel (/travel, /travel/flight): the visited map and visitor suggestions, both in MongoDB. */
 
 const SUGGESTIONS = 'travel_suggestions';
 
@@ -15,9 +12,73 @@ export const travelModule: McpModule = {
         {
             name: 'travel_overview',
             title: 'Travel: where Trupal has been',
-            description: 'Countries, states/provinces, cities and named places on the travel map. Read-only: the map is edited in code (src/data/travel.ts).',
+            description: 'Countries, states/provinces, cities and named places on the travel map. Read this before editing to get exact names.',
             inputSchema: { type: 'object', properties: {} },
             annotations: { readOnlyHint: true },
+        },
+        {
+            name: 'travel_add_country',
+            title: 'Travel: add a visited country',
+            description: 'Add a country Trupal has visited. name must match the world map (Natural Earth / world-atlas English name, e.g. "Japan", "United Kingdom", "United Arab Emirates"); center is [longitude, latitude] near its middle.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    name: { type: 'string' },
+                    label: { type: 'string', description: 'Display name if different, e.g. "UK".' },
+                    center: { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2 },
+                    cities: { type: 'array', items: { type: 'string' } },
+                    color: { type: 'string', description: 'Optional sticker colour, #rrggbb.' },
+                },
+                required: ['name', 'center'],
+            },
+        },
+        {
+            name: 'travel_update_country',
+            title: 'Travel: update a country',
+            description: `Add/remove visited states or provinces (only for ${REGION_COUNTRIES.join(', ')}; use the map's official English names, e.g. "Tamil Nadu", "British Columbia"), add/remove cities, or change label, center or colour.`,
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    country: { type: 'string', description: 'Label or map name.' },
+                    add_regions: { type: 'array', items: { type: 'string' } },
+                    remove_regions: { type: 'array', items: { type: 'string' } },
+                    add_cities: { type: 'array', items: { type: 'string' } },
+                    remove_cities: { type: 'array', items: { type: 'string' } },
+                    label: { type: 'string' },
+                    center: { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2 },
+                    color: { type: 'string' },
+                },
+                required: ['country'],
+            },
+        },
+        {
+            name: 'travel_remove_country',
+            title: 'Travel: remove a country',
+            description: 'Remove a country and its named places from the map. Ask the user first.',
+            inputSchema: { type: 'object', properties: { country: { type: 'string' } }, required: ['country'] },
+            annotations: { destructiveHint: true },
+        },
+        {
+            name: 'travel_save_place',
+            title: 'Travel: add or edit a place',
+            description: 'Add a named place (city, trek, park, theme park) shown as a pin and flight arc, or update the one with the same name. The country must already be on the map.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    name: { type: 'string' },
+                    country: { type: 'string' },
+                    coords: { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2, description: '[longitude, latitude]' },
+                    note: { type: 'string', description: 'Short note, e.g. "White-water rafting · Jul 2025". Empty string clears it.' },
+                },
+                required: ['name'],
+            },
+        },
+        {
+            name: 'travel_remove_place',
+            title: 'Travel: remove a place',
+            description: 'Remove a named place. Ask the user first.',
+            inputSchema: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] },
+            annotations: { destructiveHint: true },
         },
         {
             name: 'travel_suggestions',
@@ -40,7 +101,23 @@ export const travelModule: McpModule = {
 
     async call(name, args) {
         switch (name) {
-            case 'travel_overview':
+            case 'travel_add_country':
+            case 'travel_update_country':
+            case 'travel_remove_country':
+            case 'travel_save_place':
+            case 'travel_remove_place': {
+                const edit = {
+                    travel_add_country: addCountry,
+                    travel_update_country: updateCountry,
+                    travel_remove_country: (d: Parameters<typeof addCountry>[0], a: ToolArgs) => removeCountry(d, a.country),
+                    travel_save_place: savePlace,
+                    travel_remove_place: (d: Parameters<typeof addCountry>[0], a: ToolArgs) => removePlace(d, a.name),
+                }[name];
+                const data = await editTravel((d) => edit(d, args));
+                return text({ ok: true, countries: data.countries.length, places: data.places.length });
+            }
+            case 'travel_overview': {
+                const { countries: COUNTRIES, homes: HOMES, places: PLACES } = await getTravelData();
                 return text({
                     countries: COUNTRIES.map((c) => ({
                         country: c.label,
@@ -49,8 +126,8 @@ export const travelModule: McpModule = {
                     })),
                     homes: HOMES.map((h) => h.name),
                     places: PLACES.map(({ name, country, note }) => ({ name, country, note })),
-                    edit: 'To change the map, edit src/data/travel.ts in the portfolio repo.',
                 });
+            }
             case 'travel_suggestions': {
                 const db = await bingeDb();
                 const status = args.status === 'all' ? undefined : typeof args.status === 'string' ? args.status : 'new';

@@ -1,5 +1,5 @@
 import type { Named, TravelGeo } from '../geo';
-import { COUNTRIES } from '@/data/travel';
+import { COUNTRIES, type Country } from '@/data/travel';
 
 /** Playful country colours shared by the light designs. */
 export const INK: Record<string, string> = {
@@ -12,6 +12,19 @@ export const INK: Record<string, string> = {
 
 /** Region-file country code for each country label. */
 export const CODE: Record<string, string> = { India: 'IND', 'United States': 'USA', Canada: 'CAN', Australia: 'AUS' };
+
+const SPARE = ['#06d6a0', '#f15bb5', '#00bbf9', '#fb5607', '#9b5de5', '#2ec4b6', '#e63946', '#118ab2'];
+/** A country's sticker colour: its own, the classic palette, or a stable pick from spare colours. */
+export function inkOf(label: string, countries: Country[] = COUNTRIES) {
+    const own = countries.find((c) => c.label === label)?.color;
+    if (own) return own;
+    if (INK[label]) return INK[label];
+    let h = 0;
+    for (const ch of label) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return SPARE[h % SPARE.length];
+}
+
+export const litOf = (countries: Country[]) => new Set(countries.flatMap((c) => c.regions?.visited ?? []));
 
 export const LIT = new Set(COUNTRIES.flatMap((c) => c.regions?.visited ?? []));
 
@@ -53,8 +66,8 @@ export function landFit(geo: TravelGeo) {
 const US_FAR = ['Alaska', 'Hawaii', 'Puerto Rico', 'United States Virgin Islands', 'Guam', 'Commonwealth of the Northern Mariana Islands', 'American Samoa'];
 
 /** A country's shape for stickers and framing. The US uses its lower 48, since Alaska's islands cross the date line. */
-export function shapeOf(geo: TravelGeo, label: string) {
+export function shapeOf(geo: TravelGeo, label: string, countries: Country[] = COUNTRIES) {
     if (label === 'United States') return { type: 'FeatureCollection' as const, features: regionsOf(geo, label).filter((r) => !US_FAR.includes(r.properties.name)) };
-    const c = COUNTRIES.find((x) => x.label === label);
+    const c = countries.find((x) => x.label === label);
     return c ? countryFeature(geo, c.name) : undefined;
 }

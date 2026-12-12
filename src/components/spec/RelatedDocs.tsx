@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { Caveat, Fredoka } from 'next/font/google';
 import BingeButton from '@/components/binge/BingeButton';
 import { STICKER_PATHS } from '@/data/travel-stickers';
-import { COUNTRIES } from '@/data/travel';
+import { totalRegions } from '@/data/travel';
+import { getTravelData } from '@/utils/travel-store';
 import { INK } from '@/components/travel/lab/shared';
-import { TOTAL_REGIONS } from '@/components/travel/geo';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['500', '600'], variable: '--rd-round', display: 'swap' });
 const hand = Caveat({ subsets: ['latin'], weight: ['600'], variable: '--rd-hand', display: 'swap' });
@@ -20,7 +20,8 @@ const STICKERS: [string, number, number, number, number][] = [
 ];
 
 /** Related documents: each card dressed in the look of the page it opens. */
-export default function RelatedDocs() {
+export default async function RelatedDocs() {
+    const { countries } = await getTravelData();
     return (
         <div className={`rd ${round.variable} ${hand.variable}`}>
             {/* About: cream paper, a polaroid, round type */}
@@ -66,7 +67,7 @@ export default function RelatedDocs() {
                         </g>
                     ))}
                 </svg>
-                <h3>{COUNTRIES.length} countries, {TOTAL_REGIONS} regions</h3>
+                <h3>{countries.length} countries, {totalRegions(countries)} regions</h3>
                 <p>A sticker map of where I’ve been. Tell me where to go next.</p>
                 <span className="rd-go">Open the map →</span>
             </Link>

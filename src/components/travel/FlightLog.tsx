@@ -5,8 +5,9 @@ import Link from 'next/link';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { geoEquirectangular, geoInterpolate, geoPath } from 'd3-geo';
-import { COUNTRIES, HOMES, PLACES } from '@/data/travel';
-import { loadTravelGeo, TOTAL_REGIONS } from './geo';
+import { totalRegions } from '@/data/travel';
+import { useTravelData } from './TravelDataContext';
+import { loadTravelGeo } from './geo';
 import './flight.css';
 
 const ACCENT = '#ff7a2f';
@@ -36,6 +37,7 @@ function dotTexture() {
 type Label = { name: string; note?: string; pos: THREE.Vector3; home?: boolean; country?: string };
 
 export default function FlightLog() {
+    const { countries: COUNTRIES, homes: HOMES, places: PLACES } = useTravelData();
     const mountRef = useRef<HTMLDivElement>(null);
     const labelsRef = useRef<HTMLDivElement>(null);
     const flyRef = useRef<(c: [number, number]) => void>(() => {});
@@ -110,7 +112,7 @@ export default function FlightLog() {
         const pulses: THREE.Sprite[] = [];
         const dot = dotTexture();
 
-        loadTravelGeo().then((geo) => {
+        loadTravelGeo(COUNTRIES).then((geo) => {
             // Paint the whole Earth texture: ocean, dot-matrix land, borders, lit regions.
             const cw = 4096, ch = 2048;
             const proj = geoEquirectangular().scale(cw / (2 * Math.PI)).translate([cw / 2, ch / 2]);
@@ -283,9 +285,9 @@ export default function FlightLog() {
             disposables.forEach((d) => d.dispose());
             mount.removeChild(renderer.domElement);
         };
-    }, []);
+    }, [COUNTRIES, HOMES, PLACES]);
 
-    const regionsTotal = TOTAL_REGIONS;
+    const regionsTotal = totalRegions(COUNTRIES);
 
     return (
         <main className="fl">

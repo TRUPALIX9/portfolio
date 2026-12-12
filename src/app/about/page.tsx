@@ -6,10 +6,10 @@ import { ArrowRight, Clapperboard, Compass, House, MapPin, MessageSquareQuote, M
 import { ADVENTURES, ADVENTURE_CATEGORIES } from '@/data/adventures';
 import { SPORTS } from '@/data/sports';
 import SportIcon from '@/components/spec/SportIcon';
-import { COUNTRIES } from '@/data/travel';
+import { totalRegions } from '@/data/travel';
+import { getTravelData } from '@/utils/travel-store';
 import { STICKER_PATHS } from '@/data/travel-stickers';
 import { INK } from '@/components/travel/lab/shared';
-import { TOTAL_REGIONS } from '@/components/travel/geo';
 import './about.css';
 
 const round = Fredoka({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--ab-round', display: 'swap' });
@@ -41,11 +41,11 @@ const JUMPS = [
 ];
 
 /** Quick facts about me, each one a doorway into the page. */
-const FACTS = [
+const facts = (countries: number) => [
     { icon: <MapPin size={18} aria-hidden="true" />, label: 'Lives in', value: 'Georgia, USA' },
     { icon: <House size={18} aria-hidden="true" />, label: 'Grew up in', value: 'Ahmedabad, India' },
     { icon: <Mountain size={18} aria-hidden="true" />, label: 'Adventures', value: `${DONE.length} done, ${PLANNED.length} next`, href: '#adventures' },
-    { icon: <Plane size={18} aria-hidden="true" />, label: 'Travel', value: `${COUNTRIES.length} countries`, href: '/travel' },
+    { icon: <Plane size={18} aria-hidden="true" />, label: 'Travel', value: `${countries} countries`, href: '/travel' },
     { icon: <Trophy size={18} aria-hidden="true" />, label: 'Plays', value: `${SPORTS.length} sports and games`, href: '#sports' },
     { icon: <Clapperboard size={18} aria-hidden="true" />, label: 'Watches', value: 'Way too many series', href: '/binge' },
     { icon: <Moon size={18} aria-hidden="true" />, label: 'Favourite Marvel hero', value: 'Moon Knight' },
@@ -63,7 +63,11 @@ function Head({ no, title, kicker }: { no: number; title: string; kicker?: strin
     );
 }
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+    const { countries } = await getTravelData();
+    const FACTS = facts(countries.length);
     return (
         <div className={`sp-page ab ${round.variable} ${hand.variable}`}>
             <div className="sp-about">
@@ -156,7 +160,7 @@ export default function AboutPage() {
                     </svg>
                     <div className="ab-trip__text">
                         <p className="ab-eyebrow">Places I’ve been</p>
-                        <h2>{COUNTRIES.length} countries, {TOTAL_REGIONS} states and provinces</h2>
+                        <h2>{countries.length} countries, {totalRegions(countries)} states and provinces</h2>
                         <p>Every one is a sticker on the map. Open it and tell me where to go next.</p>
                     </div>
                     <span className="ab-cta">Open the sticker map <ArrowRight size={16} aria-hidden="true" /></span>

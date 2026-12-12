@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import FlightLog from '@/components/travel/FlightLog';
+import { TravelDataProvider } from '@/components/travel/TravelDataContext';
+import { getTravelData } from '@/utils/travel-store';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
     title: 'Travel · Trupal Patel',
@@ -7,6 +11,11 @@ export const metadata: Metadata = {
     robots: { index: false },
 };
 
-export default function Page() {
-    return <FlightLog />;
+export default async function Page() {
+    const data = await getTravelData();
+    return (
+        <TravelDataProvider data={data}>
+            <FlightLog />
+        </TravelDataProvider>
+    );
 }

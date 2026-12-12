@@ -24,7 +24,7 @@ const TOOLS = MODULES.flatMap((m) => m.tools);
 const INSTRUCTIONS = `This is Trupal Patel's personal portfolio admin (trupalpatel.com). It manages three things:
 - Lines (lines.trupalpatel.com): tools lines_guide, list_lines, propose_lines, update_line, set_line_status, delete_line.
 - True TV, the watch list (/binge): binge_* tools. Search before adding; mark progress with seasons_done or watched_up_to.
-- Travel (/travel): travel_overview (read-only map), travel_suggestions and travel_review_suggestions.
+- Travel (/travel): travel_overview, then travel_add_country / travel_update_country / travel_save_place to edit the visited map; travel_suggestions and travel_review_suggestions for visitor ideas.
 Ask before deleting or removing anything.
 
 ${LINES_RULES}`;
