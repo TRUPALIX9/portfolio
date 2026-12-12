@@ -142,8 +142,8 @@ export default async function AboutPage() {
                         const list = world === 'real'
                             ? SPORTS.filter((sp) => sp.world === world)
                             : GAMES.length
-                                ? GAMES.map((g) => ({ name: g.name, kind: g.platform as string, icon: 'games' }))
-                                : [{ name: 'Video games', kind: 'Mobile & PC', icon: 'games' }];
+                                ? GAMES.map((g) => ({ name: g.name, kind: g.platform as string, icon: 'games', img: g.icon }))
+                                : [{ name: 'Video games', kind: 'Mobile & PC', icon: 'games', img: undefined as string | undefined }];
                         return (
                             <div key={world} className="ab-world ab-pad" data-world={world}>
                                 <h3 className="ab-world__head"><b>{label}</b><span>{where}</span><i>{list.length}</i></h3>
@@ -151,7 +151,7 @@ export default async function AboutPage() {
                                     {list.map((sp) => (
                                         <li key={sp.name}>
                                             <Check done />
-                                            <span className="ab-played__icon"><SportIcon name={sp.icon} /></span>
+                                            <span className="ab-played__icon">{'img' in sp && sp.img ? <Image src={sp.img} alt="" width={26} height={26} className="ab-played__app" /> : <SportIcon name={sp.icon} />}</span>
                                             <b>{sp.name}</b>
                                             <small>{sp.kind}</small>
                                         </li>

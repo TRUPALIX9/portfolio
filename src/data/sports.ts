@@ -26,9 +26,16 @@ export const SPORTS: Sport[] = [
 ];
 
 /** Video games Trupal has played: mobile and PC in one list, tagged by platform. Only what Trupal has told us. */
-export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string };
+export type Game = { name: string; platform: 'Mobile' | 'PC' | 'Mobile & PC' | 'Console'; genre?: string; /** Icon in /public/games. */ icon?: string };
 
 export const GAMES: Game[] = [
-    { name: 'Counter-Strike 2', platform: 'PC', genre: 'Tactical shooter' },
-    { name: 'Valorant', platform: 'PC', genre: 'Tactical shooter' },
+    { name: 'Counter-Strike 2', platform: 'PC', genre: 'Tactical shooter', icon: '/games/cs2.svg' },
+    { name: 'Valorant', platform: 'PC', genre: 'Tactical shooter', icon: '/games/valorant.svg' },
+    { name: 'PUBG Mobile', platform: 'Mobile', genre: 'Battle royale', icon: '/games/pubg.png' },
+    { name: 'Critical Ops', platform: 'Mobile', genre: 'Tactical shooter', icon: '/games/critical-ops.png' },
+    { name: 'Half-Life 2', platform: 'PC', genre: 'Shooter', icon: '/games/half-life-2.svg' },
+    { name: 'Clash of Clans', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-of-clans.png' },
+    { name: 'Clash Royale', platform: 'Mobile', genre: 'Strategy', icon: '/games/clash-royale.png' },
+    { name: 'Hay Day', platform: 'Mobile', genre: 'Farming', icon: '/games/hay-day.png' },
+    { name: 'Chess.com', platform: 'Mobile & PC', genre: 'Chess', icon: '/games/chess-com.png' },
 ];
